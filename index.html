@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeLots — Hope in Action.</title>
+    <meta name="description" content="HopeLots is a proposed digital humanitarian platform connecting verified care centers with donors, volunteers and partners across Africa. Concept / Pre-Pilot.">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HopeLots — Hope in Action.">
+    <meta property="og:description" content="Connecting verified care centers with donors, volunteers and partners across Africa.">
+    <meta property="og:image" content="https://i.postimg.cc/NF25k0Cp/icon.png">
+
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a3a6b;
+            --primary-dark: #122a4d;
+            --primary-light: #2c5290;
+            --secondary: #4a9c2e;
+            --secondary-dark: #3a7d22;
+            --secondary-light: #6fbf4f;
+            --accent: #e6af2e;
+            --dark: #0f1f1a;
+            --light: #f7f9f6;
+            --gray: #6b7280;
+            --gray-light: #e6eae2;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -1px rgba(0,0,0,0.04);
+            --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
+            --radius: 18px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --dark: #f5f7f4;
+            --light: #0b1410;
+            --white: #142019;
+            --gray: #a3b1a5;
+            --gray-light: #223029;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+            color: var(--dark);
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* =============== HEADER =============== */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo img { height: 46px; width: auto; }
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .logo-text p { font-size: 11.5px; color: var(--gray); font-weight: 500; }
+
+        nav ul { display: flex; list-style: none; gap: 26px; align-items: center; }
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 14px;
+            transition: var(--transition);
+            position: relative;
+        }
+        nav a:hover { color: var(--primary); }
+        nav a.active { color: var(--primary); font-weight: 700; }
+
+        .nav-cta {
+            background-color: var(--primary);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+        .nav-cta:hover {
+            background-color: var(--white);
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* =============== MOBILE MENU =============== */
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100%;
+            background: var(--white);
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 80px 28px 30px;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu li { margin-bottom: 12px; }
+        .mobile-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-size: 16px;
+            font-weight: 500;
+            display: block;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        .mobile-menu-close {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* =============== THEME TOGGLE =============== */
+        #theme {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 1500;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+        #theme:hover { background: var(--primary-dark); transform: scale(1.06); }
+
+        /* =============== HERO =============== */
+        .hero {
+            padding: 80px 0 90px;
+            background: linear-gradient(135deg, #f0f5ee 0%, #eaf0f8 100%);
+            overflow: hidden;
+        }
+        [data-theme="dark"] .hero { background: linear-gradient(135deg, #0f1a26, #142019); }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 14px;
+            border-radius: 50px;
+            background: rgba(74,156,46,0.12);
+            color: var(--secondary-dark);
+            font-size: 12.5px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            letter-spacing: 0.01em;
+        }
+        [data-theme="dark"] .hero-badge { color: var(--secondary-light); }
+
+        .hero-text h2 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-text p {
+            font-size: 1.12rem;
+            color: var(--gray);
+            max-width: 540px;
+            margin-bottom: 32px;
+        }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            text-align: center;
+        }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .btn-secondary { background-color: var(--secondary); color: white; }
+        .btn-secondary:hover { background-color: var(--secondary-dark); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+        .btn-outline-light { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline-light:hover { background: white; color: var(--primary); }
+
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .hero-icon-card {
+            background: var(--white);
+            border-radius: 26px;
+            padding: 44px;
+            box-shadow: var(--shadow-lg);
+            max-width: 380px;
+            text-align: center;
+        }
+        .hero-icon-card img { max-width: 180px; height: auto; margin-bottom: 20px; }
+        .hero-icon-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+        .hero-icon-card p { font-size: 0.9rem; color: var(--gray); }
+
+        /* =============== SECTIONS =============== */
+        .section { padding: 90px 0; }
+        .section-alt { background: var(--gray-light); }
+        [data-theme="dark"] .section-alt { background: rgba(255,255,255,0.03); }
+
+        .section-header { text-align: center; margin-bottom: 55px; }
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+        }
+        .section-subtitle { color: var(--gray); max-width: 640px; margin: 0 auto; font-size: 1.02rem; }
+
+        /* =============== PROBLEM =============== */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+        .problem-card {
+            background: var(--white);
+            padding: 28px 26px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-left: 4px solid var(--secondary);
+        }
+        .problem-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .problem-card i {
+            font-size: 26px;
+            color: var(--secondary);
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+        .problem-card h3 { font-size: 1.05rem; margin-bottom: 8px; font-weight: 700; }
+        .problem-card p { color: var(--gray); font-size: 0.92rem; }
+
+        /* =============== SOLUTION =============== */
+        .solution-block {
+            background: var(--white);
+            border-radius: 22px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .solution-block h3 { font-size: 1.5rem; margin-bottom: 14px; }
+        .solution-block p { color: var(--gray); margin-bottom: 18px; }
+        .solution-block .note {
+            display: inline-block;
+            background: rgba(26,58,107,0.08);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+        [data-theme="dark"] .solution-block .note { background: rgba(255,255,255,0.06); color: var(--secondary-light); }
+
+        /* =============== FEATURES =============== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+        }
+        .feature-card {
+            background: var(--white);
+            padding: 28px 26px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary);
+        }
+        .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(26,58,107,0.08);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+        [data-theme="dark"] .feature-icon { background: rgba(255,255,255,0.06); color: var(--secondary-light); }
+        .feature-card h3 { font-size: 1.05rem; margin-bottom: 8px; font-weight: 700; }
+        .feature-card p { color: var(--gray); font-size: 0.92rem; }
+
+        /* =============== WHO WE SERVE =============== */
+        .serve-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+        }
+        .serve-card {
+            background: var(--white);
+            padding: 26px 18px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .serve-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .serve-card i { font-size: 32px; color: var(--secondary); margin-bottom: 12px; }
+        .serve-card h4 { font-size: 0.95rem; font-weight: 700; }
+
+        /* =============== GALLERY PREVIEW =============== */
+        .gallery-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+        .gallery-tile {
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, #e8f0e2, #dde8f4);
+            border-radius: var(--radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-align: center;
+            padding: 22px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        [data-theme="dark"] .gallery-tile { background: linear-gradient(135deg, #16241b, #14202e); }
+        .gallery-tile:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .gallery-tile i { font-size: 34px; margin-bottom: 12px; opacity: 0.7; }
+        .gallery-tile .label { font-size: 0.85rem; font-weight: 600; color: var(--gray); }
+        .gallery-cta { text-align: center; margin-top: 30px; }
+
+        /* =============== URGENT NEEDS =============== */
+        .urgent-block {
+            background: var(--white);
+            border-radius: 22px;
+            padding: 48px 32px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto;
+            border-top: 4px solid var(--accent);
+        }
+        .urgent-block i.lead-icon {
+            font-size: 42px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .urgent-block h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .urgent-block p { color: var(--gray); margin-bottom: 20px; font-size: 0.95rem; }
+        .urgent-block .empty-badge {
+            display: inline-block;
+            background: rgba(230,175,46,0.14);
+            color: #8a6414;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* =============== PARTNERS CTA =============== */
+        .partners-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 24px;
+            padding: 56px 40px;
+            text-align: center;
+        }
+        .partners-cta h2 { font-size: 2rem; margin-bottom: 14px; font-weight: 800; letter-spacing: -0.02em; }
+        .partners-cta p { max-width: 640px; margin: 0 auto 28px; opacity: 0.92; }
+        .partners-cta .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        /* =============== FOOTER =============== */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 28px;
+        }
+        [data-theme="dark"] footer { background: #060a08; }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h3 { font-size: 1rem; margin-bottom: 18px; }
+        .footer-col p, .footer-col li { color: #c6cfc8; font-size: 13.5px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: #c6cfc8; text-decoration: none; transition: var(--transition); }
+        .footer-col a:hover { color: white; padding-left: 4px; }
+        .footer-col .brand-line { font-weight: 600; color: white; margin-bottom: 10px; }
+        .footer-col .status-note { font-size: 12px; color: #8a9aa8; margin-top: 8px; }
+        .social-links { display: flex; gap: 12px; margin-top: 16px; }
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .social-links a:hover { background: var(--secondary); transform: translateY(-3px); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px;
+            text-align: center;
+            color: #8a9aa8;
+            font-size: 13px;
+        }
+
+        /* =============== RESPONSIVE =============== */
+        @media (max-width: 992px) {
+            .hero-content { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-btns { justify-content: center; }
+            .hero-visual { order: -1; }
+            .hero-icon-card { max-width: 320px; padding: 34px; }
+            .hero-icon-card img { max-width: 140px; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero-text h2 { font-size: 2.2rem; }
+            .section-title { font-size: 1.8rem; }
+            .section { padding: 65px 0; }
+            .solution-block { padding: 34px 24px; }
+            .partners-cta { padding: 40px 24px; }
+            .partners-cta h2 { font-size: 1.55rem; }
+            .footer-content { grid-template-columns: 1fr; gap: 28px; }
+            .btn { width: 100%; max-width: 320px; }
+            .hero-btns .btn { width: auto; }
+        }
+        @media (max-width: 480px) {
+            .hero-text h2 { font-size: 1.9rem; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .hero-btns .btn { width: 100%; max-width: 320px; }
+        }
+    </style>
+</head>
+<body>
+
+<button id="theme" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+
+<!-- ============ HEADER ============ -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
+                <div class="logo-text">
+                    <h1>HopeLots</h1>
+                    <p>Hope in Action.</p>
+                </div>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="centers.html">Centers</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="register.html" class="nav-cta">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="centers.html">Centers</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="partners.html">Partners</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="register.html">Register</a></li>
+    </ul>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text" data-aos="fade-up">
+                <span class="hero-badge"><i class="fas fa-seedling"></i> Concept · Pre-Pilot</span>
+                <h2>Hope in Action.</h2>
+                <p>HopeLots is a proposed digital platform connecting verified care centers with donors, volunteers and partners — bringing transparency, coordination and dignity to humanitarian support across Africa.</p>
+                <div class="hero-btns">
+                    <a href="register.html" class="btn btn-primary">Register a Center</a>
+                    <a href="partners.html" class="btn btn-secondary">Become a Partner</a>
+                    <a href="about.html" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual" data-aos="fade-up" data-aos-delay="120">
+                <div class="hero-icon-card">
+                    <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots icon">
+                    <h3>Verified. Transparent. Human.</h3>
+                    <p>A trusted bridge between those who need and those who give.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section class="section" id="problem">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">The Problem</span>
+            <h2 class="section-title">Giving is Willing. Coordination is Missing.</h2>
+            <p class="section-subtitle">Many people want to help — but the path from goodwill to real impact is unclear.</p>
+        </div>
+        <div class="problem-grid">
+            <div class="problem-card" data-aos="fade-up">
+                <i class="fas fa-search-location"></i>
+                <h3>Hard to Identify Trustworthy Centers</h3>
+                <p>Genuine care centers are difficult to find and verify.</p>
+            </div>
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="50">
+                <i class="fas fa-eye-slash"></i>
+                <h3>Limited Donation Transparency</h3>
+                <p>Donors rarely see where their support actually goes.</p>
+            </div>
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-users-slash"></i>
+                <h3>Poor Volunteer Coordination</h3>
+                <p>Visits and outreach are hard to organize and follow up.</p>
+            </div>
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-network-wired"></i>
+                <h3>No Central Digital System</h3>
+                <p>There is no shared platform for verified humanitarian support.</p>
+            </div>
+            <div class="problem-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-bell-slash"></i>
+                <h3>Urgent Needs Go Unnoticed</h3>
+                <p>Community emergencies rarely reach the people ready to help.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Our Approach</span>
+            <h2 class="section-title">One Platform. Full Transparency.</h2>
+        </div>
+        <div class="solution-block" data-aos="fade-up">
+            <h3>HopeLots is in development.</h3>
+            <p>We are building a website and a future mobile application that will allow people to discover verified care centers, donate to specific needs, book volunteer visits, and track the impact of their support — with full visibility into how resources are used.</p>
+            <span class="note"><i class="fas fa-info-circle"></i> Concept stage — not yet live</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Planned Features</span>
+            <h2 class="section-title">What HopeLots Will Offer</h2>
+            <p class="section-subtitle">Seven core capabilities, designed around trust and dignity.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Verified Centers</h3>
+                <p>Trusted and audited care centers — vetted before listing.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="feature-icon"><i class="fas fa-receipt"></i></div>
+                <h3>Donation Tracking</h3>
+                <p>Transparent, purpose-based donations you can follow.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                <h3>Visit Booking</h3>
+                <p>Volunteer scheduling and coordination, made simple.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="150">
+                <div class="feature-icon"><i class="fas fa-bookmark"></i></div>
+                <h3>Impact Memory</h3>
+                <p>A record of lives touched, activities and milestones.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Social Feed</h3>
+                <p>Emergency alerts and community updates in one place.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="250">
+                <div class="feature-icon"><i class="fas fa-bullhorn"></i></div>
+                <h3>Emergency Alerts</h3>
+                <p>Real-time signals for urgent community needs.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon"><i class="fas fa-globe-africa"></i></div>
+                <h3>Africa Expansion</h3>
+                <p>Designed to scale across multiple African countries.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ WHO WE SERVE ============ -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Who We Serve</span>
+            <h2 class="section-title">Communities We Exist For</h2>
+        </div>
+        <div class="serve-grid">
+            <div class="serve-card" data-aos="fade-up">
+                <i class="fas fa-home"></i>
+                <h4>Orphanages</h4>
+            </div>
+            <div class="serve-card" data-aos="fade-up" data-aos-delay="50">
+                <i class="fas fa-user-friends"></i>
+                <h4>Elderly Homes</h4>
+            </div>
+            <div class="serve-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-wheelchair"></i>
+                <h4>Disability Support</h4>
+            </div>
+            <div class="serve-card" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-briefcase-medical"></i>
+                <h4>Medical Posts</h4>
+            </div>
+            <div class="serve-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-graduation-cap"></i>
+                <h4>Education Projects</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ GALLERY PREVIEW ============ -->
+<section class="section">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Moments of Hope</span>
+            <h2 class="section-title">From Our Journey</h2>
+            <p class="section-subtitle">A glimpse into the events and outreach that shape HopeLots.</p>
+        </div>
+        <div class="gallery-preview-grid">
+            <div class="gallery-tile" data-aos="fade-up">
+                <i class="fas fa-image"></i>
+                <span class="label">Community Visit</span>
+            </div>
+            <div class="gallery-tile" data-aos="fade-up" data-aos-delay="50">
+                <i class="fas fa-image"></i>
+                <span class="label">Food Drive</span>
+            </div>
+            <div class="gallery-tile" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-image"></i>
+                <span class="label">Medical Outreach</span>
+            </div>
+            <div class="gallery-tile" data-aos="fade-up" data-aos-delay="150">
+                <i class="fas fa-image"></i>
+                <span class="label">Volunteer Day</span>
+            </div>
+        </div>
+        <div class="gallery-cta" data-aos="fade-up">
+            <a href="gallery.html" class="btn btn-outline">View Full Gallery <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ============ URGENT NEEDS ============ -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header" data-aos="fade-up">
+            <span class="section-eyebrow">Urgent Needs</span>
+            <h2 class="section-title">Where Help Is Needed Now</h2>
+            <p class="section-subtitle">Live alerts from verified centers will appear here once the platform launches.</p>
+        </div>
+        <div class="urgent-block" data-aos="fade-up">
+            <i class="fas fa-bell-slash lead-icon"></i>
+            <h3>No active alerts at the moment.</h3>
+            <p>As soon as verified centers begin reporting needs, they will show up here in real time.</p>
+            <span class="empty-badge">Awaiting Pilot Launch</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============ PARTNERS CTA ============ -->
+<section class="section">
+    <div class="container">
+        <div class="partners-cta" data-aos="fade-up">
+            <h2>Partner With HopeLots</h2>
+            <p>We are actively seeking strategic partners, technical mentors, pilot collaborators, and small grants to help this platform reach its first community. If you share the vision, we would love to hear from you.</p>
+            <div class="btns">
+                <a href="partners.html" class="btn btn-outline-light">Explore Partnership</a>
+                <a href="register.html" class="btn btn-outline-light">Register a Center</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots" style="height:42px; margin-bottom:14px; filter: brightness(0) invert(1);">
+                <p class="brand-line">HopeLots</p>
+                <p>Hope in Action.</p>
+                <p class="status-note">Concept / Pre-Pilot</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="centers.html">Centers</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="partners.html">Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Get Involved</h3>
+                <ul>
+                    <li><a href="register.html">Register a Center</a></li>
+                    <li><a href="register.html">Become a Volunteer</a></li>
+                    <li><a href="partners.html">Partner With Us</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> emmanuelbrayson24@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Tanzania · Africa Hub</li>
+                    <li><i class="fas fa-user"></i> Emmanuel Brayson Mushi</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HopeLots. Concept Proposal — Subject to stakeholder review and approval.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 700, once: true, offset: 80 });
+
+    // Mobile menu
+    const mmBtn = document.getElementById('mobileMenuBtn');
+    const mm = document.getElementById('mobileMenu');
+    const mmOverlay = document.getElementById('mobileMenuOverlay');
+    const mmClose = document.getElementById('mobileMenuClose');
+    if (mmBtn) mmBtn.onclick = () => { mm.classList.add('active'); mmOverlay.style.display = 'block'; document.body.style.overflow = 'hidden'; };
+    const closeMM = () => { mm.classList.remove('active'); mmOverlay.style.display = 'none'; document.body.style.overflow = 'auto'; };
+    if (mmClose) mmClose.onclick = closeMM;
+    if (mmOverlay) mmOverlay.onclick = closeMM;
+    document.querySelectorAll('.mobile-menu a').forEach(a => a.onclick = closeMM);
+
+    // Theme toggle
+    let currentTheme = localStorage.getItem('hopelots-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    const themeBtn = document.getElementById('theme');
+    themeBtn.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    themeBtn.onclick = () => {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeBtn.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        localStorage.setItem('hopelots-theme', currentTheme);
+    };
+</script>
+</body>
+</html>
