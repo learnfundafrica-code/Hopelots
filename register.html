@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sw">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register — HopeLots</title>
-    <meta name="description" content="Register your interest in HopeLots — as a care center, donor, volunteer or partner. Help build a transparent humanitarian ecosystem across Africa.">
+    <title>Jisajili — HopeLots</title>
+    <meta name="description" content="Sajili kituo chako cha huduma au jiunge kama mjitolea na HopeLots. Mawasilisho yanakwenda moja kwa moja kwenye WhatsApp.">
     <meta name="robots" content="index, follow">
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Register — HopeLots">
-    <meta property="og:description" content="Register your interest in HopeLots.">
+    <meta property="og:title" content="Jisajili — HopeLots">
+    <meta property="og:description" content="Sajili kituo chako cha huduma au jiunge kama mjitolea.">
     <meta property="og:image" content="https://i.postimg.cc/NF25k0Cp/icon.png">
 
     <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
@@ -18,7 +18,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,20 +25,19 @@
         :root {
             --primary: #1a3a6b;
             --primary-dark: #122a4d;
-            --primary-light: #2c5290;
             --secondary: #4a9c2e;
             --secondary-dark: #3a7d22;
-            --secondary-light: #6fbf4f;
             --accent: #e6af2e;
             --dark: #0f1f1a;
             --light: #f7f9f6;
             --gray: #6b7280;
             --gray-light: #e6eae2;
             --white: #ffffff;
-            --shadow: 0 4px 6px -1px rgba(0,0,0,0.06), 0 2px 4px -1px rgba(0,0,0,0.04);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
             --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
             --radius: 18px;
             --transition: all 0.3s ease;
+            --whatsapp: #25D366;
         }
 
         [data-theme="dark"] {
@@ -60,49 +58,35 @@
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-        /* =============== HEADER =============== */
         header {
             background-color: var(--white);
             box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            position: sticky; top: 0; z-index: 1000;
             transition: var(--transition);
         }
         .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            display: flex; justify-content: space-between; align-items: center;
             padding: 14px 0;
         }
         .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
         .logo img { height: 46px; width: auto; }
         .logo-text h1 {
-            font-size: 20px;
-            font-weight: 800;
+            font-size: 20px; font-weight: 800;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .logo-text p { font-size: 11.5px; color: var(--gray); font-weight: 500; }
-
         nav ul { display: flex; list-style: none; gap: 26px; align-items: center; }
         nav a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 500;
-            font-size: 14px;
+            text-decoration: none; color: var(--dark);
+            font-weight: 500; font-size: 14px;
             transition: var(--transition);
         }
         nav a:hover { color: var(--primary); }
         nav a.active { color: var(--primary); font-weight: 700; }
-
         .nav-cta {
-            background-color: var(--primary);
-            color: var(--white) !important;
-            padding: 10px 20px;
-            border-radius: 10px;
+            background-color: var(--primary); color: var(--white) !important;
+            padding: 10px 20px; border-radius: 10px;
             border: 2px solid var(--primary);
             transition: var(--transition);
         }
@@ -110,347 +94,183 @@
             background-color: var(--white);
             color: var(--primary) !important;
             transform: translateY(-2px);
-            box-shadow: var(--shadow);
         }
-
         .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 22px;
-            color: var(--dark);
-            cursor: pointer;
+            display: none; background: none; border: none;
+            font-size: 22px; color: var(--dark); cursor: pointer;
         }
 
-        /* =============== MOBILE MENU =============== */
         .mobile-menu-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            z-index: 999;
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); z-index: 999;
         }
         .mobile-menu {
-            position: fixed;
-            top: 0;
-            right: -320px;
-            width: 300px;
-            height: 100%;
-            background: var(--white);
-            z-index: 1000;
-            transition: var(--transition);
-            padding: 80px 28px 30px;
-            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            position: fixed; top: 0; right: -320px; width: 300px; height: 100%;
+            background: var(--white); z-index: 1000; transition: var(--transition);
+            padding: 80px 28px 30px; box-shadow: -5px 0 20px rgba(0,0,0,0.1);
             overflow-y: auto;
         }
         .mobile-menu.active { right: 0; }
         .mobile-menu ul { list-style: none; }
         .mobile-menu li { margin-bottom: 12px; }
         .mobile-menu a {
-            text-decoration: none;
-            color: var(--dark);
-            font-size: 16px;
-            font-weight: 500;
-            display: block;
-            padding: 12px 0;
+            text-decoration: none; color: var(--dark); font-size: 16px;
+            font-weight: 500; display: block; padding: 12px 0;
             border-bottom: 1px solid var(--gray-light);
         }
         .mobile-menu-close {
-            position: absolute;
-            top: 22px;
-            right: 22px;
-            background: none;
-            border: none;
-            font-size: 22px;
-            color: var(--dark);
-            cursor: pointer;
+            position: absolute; top: 22px; right: 22px;
+            background: none; border: none; font-size: 22px; color: var(--dark); cursor: pointer;
         }
 
-        /* =============== THEME TOGGLE =============== */
         #theme {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            border: none;
-            cursor: pointer;
-            z-index: 1500;
-            box-shadow: var(--shadow-lg);
-            transition: var(--transition);
+            position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px;
+            border-radius: 50%; background: var(--primary); color: white;
+            border: none; cursor: pointer; z-index: 1500;
+            box-shadow: var(--shadow-lg); transition: var(--transition);
         }
         #theme:hover { background: var(--primary-dark); transform: scale(1.06); }
 
-        /* =============== PAGE HERO =============== */
         .page-hero {
-            padding: 70px 0 50px;
+            padding: 60px 0 40px;
             background: linear-gradient(135deg, #f0f5ee 0%, #eaf0f8 100%);
             text-align: center;
         }
         [data-theme="dark"] .page-hero { background: linear-gradient(135deg, #0f1a26, #142019); }
-
         .page-eyebrow {
-            display: inline-block;
-            font-size: 12.5px;
-            font-weight: 700;
-            color: var(--secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.14em;
-            margin-bottom: 14px;
+            display: inline-block; font-size: 12.5px; font-weight: 700;
+            color: var(--secondary); text-transform: uppercase;
+            letter-spacing: 0.14em; margin-bottom: 14px;
         }
         .page-hero h1 {
-            font-size: 2.6rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 14px;
+            font-size: 2.4rem; font-weight: 800; letter-spacing: -0.02em;
+            margin-bottom: 12px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        .page-hero p {
-            color: var(--gray);
-            max-width: 640px;
-            margin: 0 auto;
-            font-size: 1.05rem;
-        }
+        .page-hero p { color: var(--gray); max-width: 600px; margin: 0 auto; font-size: 1.02rem; }
 
-        /* =============== SECTIONS =============== */
-        .section { padding: 60px 0 80px; }
+        .form-section { padding: 60px 0; }
 
-        /* =============== BUTTONS =============== */
-        .btn {
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-block;
-            transition: var(--transition);
-            font-size: 15px;
-            cursor: pointer;
-            border: none;
-            text-align: center;
-            font-family: inherit;
-        }
-        .btn-primary { background-color: var(--primary); color: white; }
-        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
-        .btn-secondary { background-color: transparent; color: var(--primary); border: 2px solid var(--primary); }
-        .btn-secondary:hover { background: var(--primary); color: white; transform: translateY(-3px); }
-
-        /* =============== FORM WRAPPER =============== */
-        .form-wrap {
-            background: var(--white);
-            border-radius: 22px;
-            padding: 44px 40px;
-            box-shadow: var(--shadow-lg);
-            max-width: 860px;
-            margin: 0 auto;
+        .form-card {
+            background: var(--white); border-radius: 22px;
+            padding: 44px 40px; box-shadow: var(--shadow-lg);
+            max-width: 720px; margin: 0 auto;
             border: 1px solid var(--gray-light);
         }
+        @media (max-width: 600px) { .form-card { padding: 30px 22px; } }
 
-        /* =============== FORM SECTIONS =============== */
-        .form-section {
-            margin-bottom: 40px;
-            padding-bottom: 32px;
-            border-bottom: 1px solid var(--gray-light);
-        }
-        .form-section:last-of-type {
-            border-bottom: none;
-            padding-bottom: 0;
-            margin-bottom: 0;
-        }
+        .form-card h2 { font-size: 1.5rem; margin-bottom: 8px; font-weight: 800; }
+        .form-card > p { color: var(--gray); font-size: 0.95rem; margin-bottom: 28px; }
 
-        .form-section-title {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
+        .type-selector {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px; margin-bottom: 26px;
         }
-        [data-theme="dark"] .form-section-title { color: var(--secondary-light); }
-
-        .form-section-title .num {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            font-weight: 700;
-            flex-shrink: 0;
+        @media (max-width: 600px) { .type-selector { grid-template-columns: 1fr; } }
+        .type-option {
+            border: 2px solid var(--gray-light); border-radius: 14px;
+            padding: 18px 16px; cursor: pointer; transition: var(--transition);
+            background: var(--white); text-align: left;
         }
-        [data-theme="dark"] .form-section-title .num { background: var(--secondary); }
-
-        .form-section-sub {
-            color: var(--gray);
-            font-size: 13.5px;
-            margin-bottom: 22px;
-            margin-left: 44px;
+        .type-option:hover { border-color: var(--primary); }
+        .type-option.selected {
+            border-color: var(--primary);
+            background: rgba(26,58,107,0.05);
         }
-
-        /* =============== FORM ROWS & GROUPS =============== */
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
+        .type-option i {
+            font-size: 22px; color: var(--secondary);
+            margin-bottom: 8px; display: block;
         }
-        .form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
-        .form-row .full { grid-column: 1 / -1; }
+        .type-option h4 { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; }
+        .type-option p { font-size: 12px; color: var(--gray); }
 
-        .form-group { margin-bottom: 18px; }
+        .form-group { margin-bottom: 20px; }
         .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            font-size: 13px;
-            color: var(--dark);
+            display: block; font-size: 13.5px; font-weight: 600;
+            margin-bottom: 7px; color: var(--dark);
         }
-        .form-group label .req { color: #dc2626; margin-left: 3px; }
-
+        .form-group label .req { color: #dc2626; }
         .form-group input,
         .form-group select,
         .form-group textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border: 1px solid var(--gray-light);
-            border-radius: 9px;
-            font-family: inherit;
-            background: var(--white);
-            color: var(--dark);
-            font-size: 14px;
+            width: 100%; padding: 12px 14px;
+            border: 1.5px solid var(--gray-light); border-radius: 10px;
+            font-family: inherit; font-size: 14.5px;
+            background: var(--light); color: var(--dark);
             transition: var(--transition);
         }
         .form-group input:focus,
         .form-group select:focus,
         .form-group textarea:focus {
-            outline: none;
-            border-color: var(--primary);
+            outline: none; border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26,58,107,0.1);
         }
-        .form-group input:invalid:not(:placeholder-shown) {
-            border-color: #fca5a5;
-        }
-        .form-group textarea { resize: vertical; min-height: 90px; }
+        .form-group textarea { resize: vertical; min-height: 100px; }
 
-        /* =============== RADIO / CHECK GROUPS =============== */
-        .radio-group, .check-group {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-top: 6px;
+        .form-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px;
         }
-        .radio-group label,
-        .check-group label {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 500;
-            font-size: 14px;
-            cursor: pointer;
-            color: var(--dark);
-            padding: 10px 16px;
-            border: 1.5px solid var(--gray-light);
-            border-radius: 10px;
-            transition: var(--transition);
-            background: var(--white);
-        }
-        .radio-group label:hover,
-        .check-group label:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        .radio-group input,
-        .check-group input {
-            width: auto;
-            accent-color: var(--primary);
-            margin: 0;
-        }
-        .radio-group input:checked + span,
-        .check-group input:checked + span { font-weight: 600; }
+        @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
-        /* =============== CONDITIONAL =============== */
-        .conditional { display: none; }
-        .conditional.show { display: block; }
-
-        /* =============== CONSENT =============== */
-        .consent-line {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 14px;
-            font-size: 13.5px;
-            color: var(--gray);
-            line-height: 1.55;
+        .btn-submit {
+            width: 100%; padding: 15px;
+            background: var(--whatsapp); color: white;
+            border: none; border-radius: 12px;
+            font-family: inherit; font-size: 15.5px; font-weight: 700;
+            cursor: pointer; transition: var(--transition);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            margin-top: 10px;
         }
-        .consent-line input[type="checkbox"] {
-            margin-top: 4px;
-            accent-color: var(--primary);
-            flex-shrink: 0;
-            width: 16px;
-            height: 16px;
+        .btn-submit:hover {
+            background: #1ebe5d; transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
         }
-        .consent-line .req { color: #dc2626; }
-        .consent-line a { color: var(--secondary); text-decoration: none; font-weight: 500; }
-        .consent-line a:hover { text-decoration: underline; }
-
-        /* =============== FORM ACTIONS =============== */
-        .form-actions {
-            display: flex;
-            gap: 14px;
-            flex-wrap: wrap;
-            margin-top: 32px;
-            padding-top: 28px;
-            border-top: 1px solid var(--gray-light);
-        }
-        .form-actions .btn { flex: 1 1 auto; }
+        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+        .btn-submit i { font-size: 18px; }
 
         .form-note {
-            font-size: 12.5px;
-            color: var(--gray);
-            margin-top: 18px;
-            text-align: center;
-            line-height: 1.6;
+            text-align: center; font-size: 12.5px; color: var(--gray);
+            margin-top: 16px; line-height: 1.6;
         }
-        .form-note i { color: var(--secondary); margin-right: 4px; }
+        .form-note i { color: var(--whatsapp); }
 
-        /* =============== TOAST =============== */
-        .toast {
-            position: fixed;
-            bottom: 90px;
-            left: 50%;
-            transform: translateX(-50%) translateY(120px);
-            background: var(--primary);
-            color: white;
-            padding: 14px 28px;
-            border-radius: 50px;
-            z-index: 3000;
-            transition: transform 0.3s ease;
-            font-size: 14px;
-            font-weight: 500;
-            box-shadow: var(--shadow-lg);
-            max-width: 90vw;
-            text-align: center;
+        .success-message {
+            display: none; text-align: center; padding: 40px 20px;
         }
-        .toast.show { transform: translateX(-50%) translateY(0); }
+        .success-message.show { display: block; }
+        .success-message i.success-icon {
+            font-size: 64px; color: var(--whatsapp);
+            margin-bottom: 16px; display: inline-block;
+        }
+        .success-message h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .success-message p {
+            color: var(--gray); max-width: 460px;
+            margin: 0 auto 20px; font-size: 0.97rem;
+        }
+        .success-message .btn {
+            display: inline-block; padding: 12px 24px;
+            background: var(--primary); color: white;
+            border-radius: 10px; text-decoration: none;
+            font-weight: 600; font-size: 14px;
+            transition: var(--transition);
+        }
+        .success-message .btn:hover { background: var(--primary-dark); }
 
-        /* =============== FOOTER =============== */
-        footer {
-            background: var(--dark);
-            color: white;
-            padding: 60px 0 28px;
+        .error-msg {
+            display: none; background: #fee2e2; color: #991b1b;
+            padding: 12px 16px; border-radius: 10px;
+            font-size: 13.5px; margin-bottom: 16px;
+            border-left: 4px solid #dc2626;
         }
+        .error-msg.show { display: block; }
+
+        footer { background: var(--dark); color: white; padding: 60px 0 28px; }
         [data-theme="dark"] footer { background: #060a08; }
         .footer-content {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-            gap: 40px;
-            margin-bottom: 40px;
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px; margin-bottom: 40px;
         }
         .footer-col h3 { font-size: 1rem; margin-bottom: 18px; }
         .footer-col p, .footer-col li { color: #c6cfc8; font-size: 13.5px; }
@@ -462,54 +282,32 @@
         .footer-col .status-note { font-size: 12px; color: #8a9aa8; margin-top: 8px; }
         .social-links { display: flex; gap: 12px; margin-top: 16px; }
         .social-links a {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 38px; height: 38px; border-radius: 50%;
             background: rgba(255,255,255,0.08);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none; transition: var(--transition);
         }
         .social-links a:hover { background: var(--secondary); transform: translateY(-3px); }
         .footer-bottom {
             border-top: 1px solid rgba(255,255,255,0.08);
-            padding-top: 24px;
-            text-align: center;
-            color: #8a9aa8;
-            font-size: 13px;
+            padding-top: 24px; text-align: center;
+            color: #8a9aa8; font-size: 13px;
         }
 
-        /* =============== RESPONSIVE =============== */
-        @media (max-width: 992px) {
-            .footer-content { grid-template-columns: 1fr 1fr; }
-        }
+        @media (max-width: 992px) { .footer-content { grid-template-columns: 1fr 1fr; } }
         @media (max-width: 768px) {
             nav ul { display: none; }
             .mobile-menu-btn { display: block; }
-            .page-hero h1 { font-size: 2rem; }
-            .page-hero { padding: 55px 0 40px; }
-            .section { padding: 40px 0 60px; }
-            .form-wrap { padding: 30px 22px; }
-            .form-row, .form-row.triple { grid-template-columns: 1fr; }
-            .form-actions { flex-direction: column; }
-            .form-actions .btn { width: 100%; }
-            .form-section-sub { margin-left: 0; }
+            .page-hero h1 { font-size: 1.9rem; }
+            .form-section { padding: 40px 0; }
             .footer-content { grid-template-columns: 1fr; gap: 28px; }
-        }
-        @media (max-width: 480px) {
-            .page-hero h1 { font-size: 1.7rem; }
-            .form-wrap { padding: 26px 18px; }
         }
     </style>
 </head>
 <body>
 
-<button id="theme" title="Toggle Theme"><i class="fas fa-moon"></i></button>
+<button id="theme" title="Badilisha Mwonekano"><i class="fas fa-moon"></i></button>
 
-<!-- ============ HEADER ============ -->
 <header>
     <div class="container">
         <div class="header-content">
@@ -517,353 +315,172 @@
                 <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
                 <div class="logo-text">
                     <h1>HopeLots</h1>
-                    <p>Hope in Action.</p>
+                    <p>Tumaini Kwa Vitendo.</p>
                 </div>
             </a>
             <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
             <nav>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="centers.html">Centers</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                   
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="register.html" class="nav-cta active">Register</a></li>
+                    <li><a href="index.html">Mwanzo</a></li>
+                    <li><a href="centers.html">Vituo</a></li>
+                    <li><a href="partners.html">Washirika</a></li>
+                    <li><a href="register.html" class="nav-cta active">Jisajili</a></li>
                 </ul>
             </nav>
         </div>
     </div>
 </header>
 
-<!-- ============ MOBILE MENU ============ -->
 <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
 <div class="mobile-menu" id="mobileMenu">
     <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
     <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="centers.html">Centers</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="partners.html">Partners</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="register.html">Register</a></li>
+        <li><a href="index.html">Mwanzo</a></li>
+        <li><a href="centers.html">Vituo</a></li>
+        <li><a href="gallery.html">Picha</a></li>
+        <li><a href="partners.html">Washirika</a></li>
+        <li><a href="about.html">Kuhusu</a></li>
+        <li><a href="register.html">Jisajili</a></li>
     </ul>
 </div>
 
-<!-- ============ PAGE HERO ============ -->
 <section class="page-hero">
-    <div class="container" data-aos="fade-up">
-        <span class="page-eyebrow">Join HopeLots</span>
-        <h1>Register Your Interest</h1>
-        <p>Whether you run a care center, want to support as a donor, volunteer your time, or partner with us — this is where the journey begins.</p>
-    </div>
-</section>
-
-<!-- ============ FORM ============ -->
-<section class="section">
     <div class="container">
-        <form class="form-wrap" id="registerForm" novalidate data-aos="fade-up">
-
-            <!-- ========== 1. I AM A... ========== -->
-            <div class="form-section">
-                <div class="form-section-title"><span class="num">1</span> I am registering as</div>
-                <p class="form-section-sub">Choose the role that best describes you.</p>
-
-                <div class="radio-group">
-                    <label>
-                        <input type="radio" name="applicantType" value="center" checked>
-                        <span><i class="fas fa-home" style="color: var(--secondary); margin-right: 6px;"></i> Care Center</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="applicantType" value="donor">
-                        <span><i class="fas fa-hand-holding-heart" style="color: var(--secondary); margin-right: 6px;"></i> Donor</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="applicantType" value="volunteer">
-                        <span><i class="fas fa-hands-helping" style="color: var(--secondary); margin-right: 6px;"></i> Volunteer</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="applicantType" value="partner">
-                        <span><i class="fas fa-handshake" style="color: var(--secondary); margin-right: 6px;"></i> Partner</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- ========== 2. PERSONAL INFORMATION ========== -->
-            <div class="form-section">
-                <div class="form-section-title"><span class="num">2</span> Personal Information</div>
-                <p class="form-section-sub">Basic details so we can reach you.</p>
-
-                <div class="form-row">
-                    <div class="form-group full">
-                        <label>Full Name <span class="req">*</span></label>
-                        <input type="text" name="fullName" placeholder="First name and surname" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Email Address <span class="req">*</span></label>
-                        <input type="email" name="email" placeholder="you@example.com" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Phone Number <span class="req">*</span></label>
-                        <input type="tel" name="phone" placeholder="+255 7XX XXX XXX" pattern="[+0-9\s\-()]{7,20}" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Country / Region</label>
-                        <input type="text" name="country" placeholder="e.g. Tanzania">
-                    </div>
-                    <div class="form-group">
-                        <label>Preferred Contact Method</label>
-                        <select name="contactPref">
-                            <option value="">Select</option>
-                            <option>Phone call</option>
-                            <option>SMS</option>
-                            <option>WhatsApp</option>
-                            <option>Email</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== 3. ORGANISATION (conditional: center or partner) ========== -->
-            <div class="form-section conditional" id="orgSection">
-                <div class="form-section-title"><span class="num">3</span> Organisation Details</div>
-                <p class="form-section-sub">Tell us about your centre or organisation.</p>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Organisation / Center Name <span class="req">*</span></label>
-                        <input type="text" name="orgName" placeholder="Official name">
-                    </div>
-                    <div class="form-group">
-                        <label>Organisation Type</label>
-                        <select name="orgType">
-                            <option value="">Select</option>
-                            <option>Orphanage</option>
-                            <option>Elderly Home</option>
-                            <option>Disability Support</option>
-                            <option>Medical Post</option>
-                            <option>Education Project</option>
-                            <option>NGO / Foundation</option>
-                            <option>Corporate / Business</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Location</label>
-                        <input type="text" name="orgLocation" placeholder="City / Region">
-                    </div>
-                    <div class="form-group">
-                        <label>Website (if any)</label>
-                        <input type="url" name="orgWebsite" placeholder="https://...">
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== 4A. CENTER-SPECIFIC ========== -->
-            <div class="form-section conditional show" id="centerSection">
-                <div class="form-section-title"><span class="num">4</span> About Your Center</div>
-                <p class="form-section-sub">Help us understand the people you serve and what you need.</p>
-
-                <div class="form-row triple">
-                    <div class="form-group">
-                        <label>People Supported</label>
-                        <input type="number" name="peopleSupported" placeholder="e.g. 45" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label>Years in Operation</label>
-                        <input type="number" name="yearsOperating" placeholder="e.g. 8" min="0">
-                    </div>
-                    <div class="form-group">
-                        <label>Registered?</label>
-                        <select name="registered">
-                            <option value="">Select</option>
-                            <option>Yes — registered with authorities</option>
-                            <option>In progress</option>
-                            <option>Not yet registered</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Current Needs (select all that apply)</label>
-                    <div class="check-group">
-                        <label><input type="checkbox" name="need" value="food"> <span>Food</span></label>
-                        <label><input type="checkbox" name="need" value="education"> <span>Education</span></label>
-                        <label><input type="checkbox" name="need" value="medical"> <span>Medical</span></label>
-                        <label><input type="checkbox" name="need" value="shelter"> <span>Shelter</span></label>
-                        <label><input type="checkbox" name="need" value="clothing"> <span>Clothing</span></label>
-                        <label><input type="checkbox" name="need" value="equipment"> <span>Equipment</span></label>
-                        <label><input type="checkbox" name="need" value="volunteers"> <span>Volunteers</span></label>
-                        <label><input type="checkbox" name="need" value="funding"> <span>Funding</span></label>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Brief description of your center</label>
-                    <textarea name="centerDescription" placeholder="Tell us about the people you serve and your mission..."></textarea>
-                </div>
-            </div>
-
-            <!-- ========== 4B. DONOR-SPECIFIC ========== -->
-            <div class="form-section conditional" id="donorSection">
-                <div class="form-section-title"><span class="num">4</span> Your Giving Interest</div>
-                <p class="form-section-sub">Tell us how you would like to support.</p>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Type of Support</label>
-                        <select name="donorType">
-                            <option value="">Select</option>
-                            <option>One-time donation</option>
-                            <option>Recurring donation</option>
-                            <option>Sponsor a specific need</option>
-                            <option>In-kind support</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Area of Interest</label>
-                        <select name="donorInterest">
-                            <option value="">Select</option>
-                            <option>Orphanages</option>
-                            <option>Elderly homes</option>
-                            <option>Disability support</option>
-                            <option>Medical outreach</option>
-                            <option>Education</option>
-                            <option>Anywhere it's needed</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Message (optional)</label>
-                    <textarea name="donorMessage" placeholder="Anything you'd like us to know..."></textarea>
-                </div>
-            </div>
-
-            <!-- ========== 4C. VOLUNTEER-SPECIFIC ========== -->
-            <div class="form-section conditional" id="volunteerSection">
-                <div class="form-section-title"><span class="num">4</span> Volunteering</div>
-                <p class="form-section-sub">Tell us how you'd like to help on the ground.</p>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Skills / Expertise</label>
-                        <input type="text" name="volunteerSkills" placeholder="e.g. teaching, medical, logistics">
-                    </div>
-                    <div class="form-group">
-                        <label>Availability</label>
-                        <select name="volunteerAvailability">
-                            <option value="">Select</option>
-                            <option>Weekdays</option>
-                            <option>Weekends</option>
-                            <option>Evenings</option>
-                            <option>Flexible</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Preferred Areas</label>
-                    <div class="check-group">
-                        <label><input type="checkbox" name="volInterest" value="visits"> <span>Center visits</span></label>
-                        <label><input type="checkbox" name="volInterest" value="teaching"> <span>Teaching / tutoring</span></label>
-                        <label><input type="checkbox" name="volInterest" value="medical"> <span>Medical outreach</span></label>
-                        <label><input type="checkbox" name="volInterest" value="logistics"> <span>Logistics</span></label>
-                        <label><input type="checkbox" name="volInterest" value="fundraising"> <span>Fundraising</span></label>
-                        <label><input type="checkbox" name="volInterest" value="tech"> <span>Tech / design</span></label>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ========== 4D. PARTNER-SPECIFIC ========== -->
-            <div class="form-section conditional" id="partnerSection">
-                <div class="form-section-title"><span class="num">4</span> Partnership Interest</div>
-                <p class="form-section-sub">Tell us how you would like to collaborate.</p>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Partnership Type</label>
-                        <select name="partnerType">
-                            <option value="">Select</option>
-                            <option>Strategic Partnership</option>
-                            <option>Technical Mentorship</option>
-                            <option>Pilot Program Support</option>
-                            <option>Grants &amp; Sponsorship</option>
-                            <option>Humanitarian Institution</option>
-                            <option>Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Your Role</label>
-                        <input type="text" name="partnerRole" placeholder="e.g. Director, Founder, Manager">
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>How would you like to collaborate?</label>
-                    <textarea name="partnerMessage" placeholder="A few words about your interest..."></textarea>
-                </div>
-            </div>
-
-            <!-- ========== 5. CONSENT ========== -->
-            <div class="form-section">
-                <div class="form-section-title"><span class="num">5</span> Consent</div>
-                <p class="form-section-sub">Please review and confirm before submitting.</p>
-
-                <label class="consent-line">
-                    <input type="checkbox" name="consentAccurate" required>
-                    <span>I confirm that the information provided is accurate to the best of my knowledge. <span class="req">*</span></span>
-                </label>
-
-                <label class="consent-line">
-                    <input type="checkbox" name="consentVerify" required>
-                    <span>I agree to HopeLots verifying the details shared above as part of the onboarding process. <span class="req">*</span></span>
-                </label>
-
-                <label class="consent-line">
-                    <input type="checkbox" name="consentTerms" required>
-                    <span>I have read and accept the Terms of Use and Privacy Policy. <span class="req">*</span></span>
-                </label>
-            </div>
-
-            <!-- ========== ACTIONS ========== -->
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-paper-plane"></i> Submit Registration
-                </button>
-                <a href="index.html" class="btn btn-secondary">Cancel</a>
-            </div>
-
-            <p class="form-note">
-                <i class="fas fa-info-circle"></i>
-                Submission does not guarantee acceptance or partnership. All registrations are reviewed individually.
-            </p>
-
-        </form>
+        <span class="page-eyebrow">Anza Sasa</span>
+        <h1>Jisajili na HopeLots</h1>
+        <p>Jiunge kama kituo cha huduma au mjitolea. Unapowasilisha, maelezo yako yanafunguka moja kwa moja kwenye WhatsApp — bonyeza Tuma tu.</p>
     </div>
 </section>
 
-<!-- ============ TOAST ============ -->
-<div class="toast" id="toast">Success!</div>
+<section class="form-section">
+    <div class="container">
+        <div class="form-card">
 
-<!-- ============ FOOTER ============ -->
+            <!-- SUCCESS -->
+            <div class="success-message" id="successMsg">
+                <i class="fab fa-whatsapp success-icon"></i>
+                <h3>WhatsApp inafunguka...</h3>
+                <p>Ujumbe wako uko tayari. Bonyeza <strong>Tuma</strong> kwenye WhatsApp ili kuwasilisha kwetu. Tutajibu ndani ya saa 24.</p>
+                <a href="index.html" class="btn">← Rudi Mwanzo</a>
+            </div>
+
+            <!-- FORM -->
+            <div id="formBody">
+                <h2>Tuambie kuhusu wewe</h2>
+                <p>Jaza fomu hapa chini. Unapowasilisha, maelezo yako yanatumwa kwenye WhatsApp yetu — hakuna barua pepe, hakuna kusubiri.</p>
+
+                <div class="error-msg" id="errorMsg"></div>
+
+                <div class="type-selector">
+                    <div class="type-option selected" data-type="center" id="typeCenter">
+                        <i class="fas fa-building"></i>
+                        <h4>Kituo cha Huduma</h4>
+                        <p>Ninaendesha kituo cha watoto yatima, nyumba ya wazee, msaada wa ulemavu, kituo cha matibabu, au mradi wa elimu.</p>
+                    </div>
+                    <div class="type-option" data-type="volunteer" id="typeVolunteer">
+                        <i class="fas fa-hands-helping"></i>
+                        <h4>Mjitolea</h4>
+                        <p>Nataka kutoa muda wangu, ujuzi, au rasilimali kusaidia kituo.</p>
+                    </div>
+                </div>
+
+                <form id="registerForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Jina Kamili <span class="req">*</span></label>
+                            <input type="text" id="fullName" required placeholder="Jina lako kamili">
+                        </div>
+                        <div class="form-group">
+                            <label>Simu <span class="req">*</span></label>
+                            <input type="tel" id="phone" required placeholder="+255 7XX XXX XXX">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Barua Pepe (si lazima)</label>
+                        <input type="email" id="email" placeholder="wewe@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mahali (Mji / Mkoa) <span class="req">*</span></label>
+                        <input type="text" id="location" required placeholder="mfano: Dar es Salaam, Tanzania">
+                    </div>
+
+                    <!-- Center fields -->
+                    <div id="centerFields">
+                        <div class="form-group">
+                            <label>Jina la Kituo <span class="req">*</span></label>
+                            <input type="text" id="centerName" placeholder="Jina la kituo chako">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Aina ya Kituo <span class="req">*</span></label>
+                                <select id="centerType">
+                                    <option value="">Chagua...</option>
+                                    <option value="Kituo cha Watoto Yatima">Kituo cha Watoto Yatima</option>
+                                    <option value="Nyumba ya Wazee">Nyumba ya Wazee</option>
+                                    <option value="Msaada wa Ulemavu">Msaada wa Ulemavu</option>
+                                    <option value="Kituo cha Matibabu">Kituo cha Matibabu</option>
+                                    <option value="Mradi wa Elimu">Mradi wa Elimu</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Idadi ya Watu Wanaosaidiwa</label>
+                                <input type="number" id="peopleCount" placeholder="mfano: 25" min="0">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Mahitaji ya Sasa</label>
+                            <textarea id="needs" placeholder="mfano: chakula, vifaa vya shule, matandiko, msaada wa matibabu..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Volunteer fields -->
+                    <div id="volunteerFields" style="display: none;">
+                        <div class="form-group">
+                            <label>Ungependa kusaidiaje? <span class="req">*</span></label>
+                            <textarea id="volunteerHelp" placeholder="mfano: naweza kutembelea vituo wikendi, kuchangia vifaa, kusaidia huduma za matibabu..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Upatikanaji</label>
+                            <select id="availability">
+                                <option value="">Chagua...</option>
+                                <option value="Wikendi">Wikendi</option>
+                                <option value="Siku za kazi">Siku za kazi</option>
+                                <option value="Zote">Zote</option>
+                                <option value="Tukio la mara moja">Tukio la mara moja</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kitu kingine chochote ungependa tujue?</label>
+                        <textarea id="notes" placeholder="Ujumbe wa hiari"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <i class="fab fa-whatsapp"></i>
+                        Tuma kupitia WhatsApp
+                    </button>
+
+                    <p class="form-note">
+                        <i class="fab fa-whatsapp"></i> Maelezo yako yatatumwa moja kwa moja kwenye WhatsApp yetu.
+                        Tutajibu ndani ya saa 24.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
 <footer>
     <div class="container">
         <div class="footer-content">
             <div class="footer-col">
                 <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots" style="height:42px; margin-bottom:14px; filter: brightness(0) invert(1);">
                 <p class="brand-line">HopeLots</p>
-                <p>Hope in Action.</p>
-                <p class="status-note">Concept / Pre-Pilot</p>
+                <p>Tumaini Kwa Vitendo.</p>
+                <p class="status-note">Dhana / Kabla ya Majaribio</p>
                 <div class="social-links">
                     <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -872,43 +489,45 @@
                 </div>
             </div>
             <div class="footer-col">
-                <h3>Explore</h3>
+                <h3>Gundua</h3>
                 <ul>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="centers.html">Centers</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="partners.html">Partners</a></li>
+                    <li><a href="index.html">Mwanzo</a></li>
+                    <li><a href="centers.html">Vituo</a></li>
+                    <li><a href="gallery.html">Picha</a></li>
+                    <li><a href="partners.html">Washirika</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h3>Get Involved</h3>
+                <h3>Shiriki</h3>
                 <ul>
-                    <li><a href="register.html">Register a Center</a></li>
-                    <li><a href="register.html">Become a Volunteer</a></li>
-                    <li><a href="partners.html">Partner With Us</a></li>
-                    <li><a href="about.html">About</a></li>
+                    <li><a href="register.html">Sajili Kituo</a></li>
+                    <li><a href="register.html">Kuwa Mjitolea</a></li>
+                    <li><a href="partners.html">Shirikiana Nasi</a></li>
+                    <li><a href="about.html">Kuhusu</a></li>
                 </ul>
             </div>
             <div class="footer-col">
-                <h3>Contact</h3>
+                <h3>Mawasiliano</h3>
                 <ul>
+                    <li><i class="fab fa-whatsapp"></i> +255 610 222 824</li>
                     <li><i class="fas fa-envelope"></i> emmanuelbrayson24@gmail.com</li>
-                    <li><i class="fas fa-map-marker-alt"></i> Tanzania · Africa Hub</li>
-                    <li><i class="fas fa-user"></i> Emmanuel Brayson Mushi</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Tanzania · Kitovu cha Afrika</li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 HopeLots. Concept Proposal — Subject to stakeholder review and approval.</p>
+            <p>&copy; 2026 HopeLots. Pendekezo la Dhana — Chini ya Mapitio na Idhini ya Wadau.</p>
         </div>
     </div>
 </footer>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
-    AOS.init({ duration: 700, once: true, offset: 80 });
+    // ══════════════════════════════════════════════════════════════
+    // NAMBA YA WHATSAPP — format kimataifa, bila +, bila 0 mwanzoni
+    // 0610222824 → 255610222824
+    // ══════════════════════════════════════════════════════════════
+    const WHATSAPP_NUMBER = "255610222824";
 
-    // Mobile menu
     const mmBtn = document.getElementById('mobileMenuBtn');
     const mm = document.getElementById('mobileMenu');
     const mmOverlay = document.getElementById('mobileMenuOverlay');
@@ -919,7 +538,6 @@
     if (mmOverlay) mmOverlay.onclick = closeMM;
     document.querySelectorAll('.mobile-menu a').forEach(a => a.onclick = closeMM);
 
-    // Theme toggle
     let currentTheme = localStorage.getItem('hopelots-theme') || 'light';
     document.documentElement.setAttribute('data-theme', currentTheme);
     const themeBtn = document.getElementById('theme');
@@ -931,78 +549,93 @@
         localStorage.setItem('hopelots-theme', currentTheme);
     };
 
-    // ========== Conditional form sections ==========
-    const applicantTypeRadios = document.querySelectorAll('input[name="applicantType"]');
-    const orgSection = document.getElementById('orgSection');
-    const centerSection = document.getElementById('centerSection');
-    const donorSection = document.getElementById('donorSection');
-    const volunteerSection = document.getElementById('volunteerSection');
-    const partnerSection = document.getElementById('partnerSection');
+    // Type selector
+    let selectedType = 'center';
+    const typeCenter = document.getElementById('typeCenter');
+    const typeVolunteer = document.getElementById('typeVolunteer');
+    const centerFields = document.getElementById('centerFields');
+    const volunteerFields = document.getElementById('volunteerFields');
 
-    function updateConditionalSections() {
-        const selected = document.querySelector('input[name="applicantType"]:checked').value;
+    function setType(type) {
+        selectedType = type;
+        typeCenter.classList.toggle('selected', type === 'center');
+        typeVolunteer.classList.toggle('selected', type === 'volunteer');
+        centerFields.style.display = type === 'center' ? 'block' : 'none';
+        volunteerFields.style.display = type === 'volunteer' ? 'block' : 'none';
 
-        // Hide all conditional sections
-        orgSection.classList.remove('show');
-        centerSection.classList.remove('show');
-        donorSection.classList.remove('show');
-        volunteerSection.classList.remove('show');
-        partnerSection.classList.remove('show');
-
-        // Show relevant ones
-        if (selected === 'center') {
-            orgSection.classList.add('show');
-            centerSection.classList.add('show');
-        } else if (selected === 'donor') {
-            donorSection.classList.add('show');
-        } else if (selected === 'volunteer') {
-            volunteerSection.classList.add('show');
-        } else if (selected === 'partner') {
-            orgSection.classList.add('show');
-            partnerSection.classList.add('show');
-        }
+        document.getElementById('centerName').required = (type === 'center');
+        document.getElementById('centerType').required = (type === 'center');
+        document.getElementById('volunteerHelp').required = (type === 'volunteer');
     }
+    typeCenter.onclick = () => setType('center');
+    typeVolunteer.onclick = () => setType('volunteer');
 
-    applicantTypeRadios.forEach(radio => {
-        radio.addEventListener('change', updateConditionalSections);
-    });
-
-    // Initialise on load
-    updateConditionalSections();
-
-    // ========== Form submit ==========
-    const toast = document.getElementById('toast');
-    const showToast = (msg) => {
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 3600);
-    };
-
-    document.getElementById('registerForm').addEventListener('submit', function (e) {
+    // Form submission → WhatsApp
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
-        // Simple required-field check
-        const required = this.querySelectorAll('[required]');
-        let ok = true;
-        required.forEach(f => {
-            if (f.type === 'checkbox' && !f.checked) {
-                ok = false;
-                f.closest('.consent-line').style.color = '#dc2626';
-            }
-            if (f.type !== 'checkbox' && f.type !== 'radio' && !f.value.trim()) {
-                ok = false;
-                f.style.borderColor = '#fca5a5';
-            }
-        });
+        const errorMsg = document.getElementById('errorMsg');
+        errorMsg.classList.remove('show');
 
-        if (!ok) {
-            showToast('Please complete all required fields before submitting.');
+        const fullName = document.getElementById('fullName').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const location = document.getElementById('location').value.trim();
+        const notes = document.getElementById('notes').value.trim();
+
+        if (!fullName || !phone || !location) {
+            errorMsg.textContent = 'Tafadhali jaza sehemu zote zinazohitajika (Jina, Simu, Mahali).';
+            errorMsg.classList.add('show');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
         }
 
-        showToast('Thank you. Your registration has been recorded.');
-        this.reset();
-        updateConditionalSections();
+        if (selectedType === 'center') {
+            const cn = document.getElementById('centerName').value.trim();
+            const ct = document.getElementById('centerType').value;
+            if (!cn || !ct) {
+                errorMsg.textContent = 'Tafadhali jaza Jina la Kituo na Aina ya Kituo.';
+                errorMsg.classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+        } else {
+            const vh = document.getElementById('volunteerHelp').value.trim();
+            if (!vh) {
+                errorMsg.textContent = 'Tafadhali tuambie ungependa kusaidiaje.';
+                errorMsg.classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+        }
+
+        let message = `*HopeLots — Usajili wa ${selectedType === 'center' ? 'Kituo' : 'Mjitolea'}*\n\n`;
+        message += `*Jina:* ${fullName}\n`;
+        message += `*Simu:* ${phone}\n`;
+        if (email) message += `*Barua Pepe:* ${email}\n`;
+        message += `*Mahali:* ${location}\n`;
+
+        if (selectedType === 'center') {
+            message += `\n*Jina la Kituo:* ${document.getElementById('centerName').value.trim()}\n`;
+            message += `*Aina ya Kituo:* ${document.getElementById('centerType').value}\n`;
+            const peopleCount = document.getElementById('peopleCount').value;
+            if (peopleCount) message += `*Idadi ya Watu:* ${peopleCount}\n`;
+            const needs = document.getElementById('needs').value.trim();
+            if (needs) message += `*Mahitaji ya Sasa:* ${needs}\n`;
+        } else {
+            const help = document.getElementById('volunteerHelp').value.trim();
+            message += `\n*Ningependa kusaidia:* ${help}\n`;
+            const availability = document.getElementById('availability').value;
+            if (availability) message += `*Upatikanaji:* ${availability}\n`;
+        }
+
+        if (notes) message += `\n*Maelezo ya Ziada:* ${notes}`;
+
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        window.open(url, '_blank');
+
+        document.getElementById('formBody').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 </script>
