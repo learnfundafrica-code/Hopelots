@@ -214,6 +214,41 @@
         }
         @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
 
+        .autocomplete-wrap { position: relative; }
+        .autocomplete-list {
+            position: absolute; top: 100%; left: 0; right: 0;
+            background: var(--white); border: 1.5px solid var(--primary);
+            border-top: none; border-radius: 0 0 10px 10px;
+            max-height: 220px; overflow-y: auto;
+            z-index: 100; box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            display: none;
+        }
+        .autocomplete-list.show { display: block; }
+        .autocomplete-item {
+            padding: 11px 14px; font-size: 14px; cursor: pointer;
+            border-bottom: 1px solid var(--gray-light);
+            transition: background 0.15s ease; color: var(--dark);
+        }
+        .autocomplete-item:last-child { border-bottom: none; }
+        .autocomplete-item:hover,
+        .autocomplete-item.active {
+            background: rgba(26,58,107,0.08);
+            color: var(--primary); font-weight: 600;
+        }
+
+        .email-hint {
+            display: none; margin-top: 6px;
+            font-size: 12.5px; color: var(--gray);
+        }
+        .email-hint.show { display: block; }
+        .email-hint button {
+            background: rgba(74,156,46,0.12); color: var(--secondary-dark);
+            border: none; padding: 4px 10px; border-radius: 6px;
+            font-size: 12px; font-weight: 600; cursor: pointer;
+            margin-right: 6px; margin-top: 4px; font-family: inherit;
+        }
+        .email-hint button:hover { background: rgba(74,156,46,0.25); }
+
         .btn-submit {
             width: 100%; padding: 15px;
             background: var(--whatsapp); color: white;
@@ -227,7 +262,6 @@
             background: #1ebe5d; transform: translateY(-2px);
             box-shadow: var(--shadow-lg);
         }
-        .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
         .btn-submit i { font-size: 18px; }
 
         .form-note {
@@ -256,7 +290,6 @@
             font-weight: 600; font-size: 14px;
             transition: var(--transition);
         }
-        .success-message .btn:hover { background: var(--primary-dark); }
 
         .error-msg {
             display: none; background: #fee2e2; color: #991b1b;
@@ -397,11 +430,15 @@
                     <div class="form-group">
                         <label>Barua Pepe (si lazima)</label>
                         <input type="email" id="email" placeholder="wewe@example.com">
+                        <div class="email-hint" id="emailHint"></div>
                     </div>
 
                     <div class="form-group">
                         <label>Mahali (Mji / Mkoa) <span class="req">*</span></label>
-                        <input type="text" id="location" required placeholder="mfano: Dar es Salaam, Tanzania">
+                        <div class="autocomplete-wrap">
+                            <input type="text" id="location" required placeholder="Anza kuandika mji au mkoa..." autocomplete="off">
+                            <div class="autocomplete-list" id="locationList"></div>
+                        </div>
                     </div>
 
                     <div id="centerFields">
@@ -412,14 +449,10 @@
                         <div class="form-row">
                             <div class="form-group">
                                 <label>Aina ya Kituo <span class="req">*</span></label>
-                                <select id="centerType">
-                                    <option value="">Chagua...</option>
-                                    <option value="Kituo cha Watoto Yatima">Kituo cha Watoto Yatima</option>
-                                    <option value="Nyumba ya Wazee">Nyumba ya Wazee</option>
-                                    <option value="Msaada wa Ulemavu">Msaada wa Ulemavu</option>
-                                    <option value="Kituo cha Matibabu">Kituo cha Matibabu</option>
-                                    <option value="Mradi wa Elimu">Mradi wa Elimu</option>
-                                </select>
+                                <div class="autocomplete-wrap">
+                                    <input type="text" id="centerType" placeholder="Anza kuandika aina..." autocomplete="off">
+                                    <div class="autocomplete-list" id="centerTypeList"></div>
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label>Idadi ya Watu Wanaosaidiwa</label>
@@ -520,6 +553,179 @@
 <script>
     const WHATSAPP_NUMBER = "255610222824";
 
+    /* ══════════════════════════════════════════════════════════════
+       DATA: MIKOA NA MIJI YA TANZANIA
+       ══════════════════════════════════════════════════════════════ */
+    const TANZANIA_LOCATIONS = [
+        "Dar es Salaam", "Dodoma", "Mwanza", "Arusha", "Mbeya",
+        "Morogoro", "Tanga", "Kahama", "Tabora", "Zanzibar",
+        "Kigoma", "Sumbawanga", "Kasulu", "Songea", "Moshi",
+        "Musoma", "Shinyanga", "Iringa", "Singida", "Njombe",
+        "Bukoba", "Kibaha", "Mtwara", "Mpanda", "Lindi",
+        "Babati", "Same", "Korogwe", "Ifakara", "Tunduma",
+        "Geita", "Bariadi", "Vwawa", "Makambako", "Handeni",
+        "Bagamoyo", "Chake Chake", "Wete", "Mkoani", "Tumbi",
+        "Mbulu", "Karatu", "Kondoa", "Kilosa",
+        "Ulanga", "Kilombero", "Mvomero", "Kisarawe", "Mkuranga",
+        "Rufiji", "Kilwa", "Liwale", "Nachingwea", "Masasi",
+        "Newala", "Tandahimba", "Nanyumbu", "Mbinga",
+        "Mbozi", "Ileje", "Momba", "Mlele", "Mpimbwe",
+        "Kalambo", "Nkasi", "Sengerema", "Kwimba", "Misungwi",
+        "Ukerewe", "Biharamulo", "Karagwe", "Muleba", "Bukoba Vijijini",
+        "Chato", "Buseresere", "Bunda", "Tarime", "Serengeti",
+        "Rorya", "Butiama", "Maswa", "Meatu", "Itilima",
+        "Kishapu", "Msalala", "Ushetu", "Shinyanga Vijijini",
+        "Nzega", "Igunga", "Uyui", "Urambo", "Kaliua",
+        "Sikonge", "Chunya", "Mbarali", "Rungwe", "Kyela",
+        "Busokelo", "Ludewa", "Makete",
+        "Wanging'ombe", "Njombe Vijijini", "Mufindi", "Mafinga",
+        "Kilolo", "Magewa", "Mtwara Vijijini",
+        "Mafia", "Kibiti", "Ruangwa",
+        "Namtumbo", "Tunduru", "Songea Vijijini",
+        "Mbinga Vijijini"
+    ];
+
+    /* ══════════════════════════════════════════════════════════════
+       DATA: AINA ZA VITUO
+       ══════════════════════════════════════════════════════════════ */
+    const CENTER_TYPES = [
+        "Kituo cha Watoto Yatima",
+        "Nyumba ya Wazee",
+        "Msaada wa Ulemavu",
+        "Kituo cha Matibabu",
+        "Mradi wa Elimu",
+        "Kituo cha Afya",
+        "Kituo cha Kulelea Watoto",
+        "Kituo cha Wajane",
+        "Kituo cha Viziwi",
+        "Kituo cha Vipofu",
+        "Kituo cha Wenye Ulemavu wa Akili",
+        "Kituo cha Wategemezi",
+        "Kituo cha Wazee",
+        "Shule ya Msingi",
+        "Shule ya Sekondari",
+        "Kituo cha Ufundi",
+        "Kituo cha Mazoezi",
+        "Kituo cha Malezi"
+    ];
+
+    /* ══════════════════════════════════════════════════════════════
+       AUTOSUGGESTION
+       ══════════════════════════════════════════════════════════════ */
+    function setupAutocomplete(inputId, listId, data) {
+        const input = document.getElementById(inputId);
+        const list = document.getElementById(listId);
+        let activeIndex = -1;
+
+        function renderList(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) { list.classList.remove('show'); list.innerHTML = ''; return; }
+            const matches = data.filter(item => item.toLowerCase().includes(q)).slice(0, 8);
+            if (matches.length === 0) { list.classList.remove('show'); list.innerHTML = ''; return; }
+            list.innerHTML = matches.map((item, i) =>
+                `<div class="autocomplete-item" data-index="${i}" data-value="${item}">${item}</div>`
+            ).join('');
+            list.classList.add('show');
+            activeIndex = -1;
+
+            list.querySelectorAll('.autocomplete-item').forEach(el => {
+                el.onclick = () => {
+                    input.value = el.dataset.value;
+                    list.classList.remove('show');
+                    list.innerHTML = '';
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                };
+            });
+        }
+
+        input.addEventListener('input', function() { renderList(this.value); });
+        input.addEventListener('focus', function() { if (this.value.trim()) renderList(this.value); });
+
+        input.addEventListener('keydown', function(e) {
+            const items = list.querySelectorAll('.autocomplete-item');
+            if (!items.length || !list.classList.contains('show')) return;
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                activeIndex = Math.min(activeIndex + 1, items.length - 1);
+                items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+                if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                activeIndex = Math.max(activeIndex - 1, 0);
+                items.forEach((el, i) => el.classList.toggle('active', i === activeIndex));
+                if (items[activeIndex]) items[activeIndex].scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (activeIndex >= 0) items[activeIndex].click();
+                else if (items[0]) items[0].click();
+            } else if (e.key === 'Escape') {
+                list.classList.remove('show');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!input.parentElement.contains(e.target)) list.classList.remove('show');
+        });
+    }
+
+    setupAutocomplete('location', 'locationList', TANZANIA_LOCATIONS);
+    setupAutocomplete('centerType', 'centerTypeList', CENTER_TYPES);
+
+    /* ══════════════════════════════════════════════════════════════
+       EMAIL DOMAIN SUGGESTION
+       ══════════════════════════════════════════════════════════════ */
+    const emailInput = document.getElementById('email');
+    const emailHint = document.getElementById('emailHint');
+    const EMAIL_DOMAINS = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com'];
+
+    emailInput.addEventListener('input', function() {
+        const val = this.value.trim();
+        const atIndex = val.indexOf('@');
+        if (atIndex === -1 || val.length < 3) {
+            emailHint.classList.remove('show'); emailHint.innerHTML = ''; return;
+        }
+        const localPart = val.substring(0, atIndex);
+        const domainPart = val.substring(atIndex + 1).toLowerCase();
+        let suggestions;
+        if (!domainPart) suggestions = EMAIL_DOMAINS.slice(0, 3);
+        else suggestions = EMAIL_DOMAINS.filter(d => d.startsWith(domainPart) && d !== domainPart).slice(0, 3);
+        if (suggestions.length === 0) { emailHint.classList.remove('show'); return; }
+        emailHint.innerHTML = 'Insha: ' + suggestions.map(d =>
+            `<button type="button" data-domain="${d}">@${d}</button>`
+        ).join('');
+        emailHint.classList.add('show');
+        emailHint.querySelectorAll('button').forEach(btn => {
+            btn.onclick = () => {
+                emailInput.value = localPart + '@' + btn.dataset.domain;
+                emailHint.classList.remove('show');
+            };
+        });
+    });
+
+    /* ══════════════════════════════════════════════════════════════
+       PHONE FORMATTING
+       ══════════════════════════════════════════════════════════════ */
+    const phoneInput = document.getElementById('phone');
+    phoneInput.addEventListener('input', function() {
+        let digits = this.value.replace(/\D/g, '');
+        if (digits.startsWith('0')) digits = digits.substring(1);
+        if (digits.length > 0 && !digits.startsWith('255')) digits = '255' + digits;
+        if (digits.length > 3) {
+            const country = digits.substring(0, 3);
+            const rest = digits.substring(3);
+            let formatted = '+' + country;
+            if (rest.length > 0) formatted += ' ' + rest.substring(0, 3);
+            if (rest.length > 3) formatted += ' ' + rest.substring(3, 6);
+            if (rest.length > 6) formatted += ' ' + rest.substring(6, 9);
+            this.value = formatted;
+        } else {
+            this.value = digits;
+        }
+    });
+
+    /* ══════════════════════════════════════════════════════════════
+       MENU, THEME, FORM
+       ══════════════════════════════════════════════════════════════ */
     const mmBtn = document.getElementById('mobileMenuBtn');
     const mm = document.getElementById('mobileMenu');
     const mmOverlay = document.getElementById('mobileMenuOverlay');
@@ -553,7 +759,6 @@
         typeVolunteer.classList.toggle('selected', type === 'volunteer');
         centerFields.style.display = type === 'center' ? 'block' : 'none';
         volunteerFields.style.display = type === 'volunteer' ? 'block' : 'none';
-
         document.getElementById('centerName').required = (type === 'center');
         document.getElementById('centerType').required = (type === 'center');
         document.getElementById('volunteerHelp').required = (type === 'volunteer');
@@ -563,7 +768,6 @@
 
     document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault();
-
         const errorMsg = document.getElementById('errorMsg');
         errorMsg.classList.remove('show');
 
@@ -582,7 +786,7 @@
 
         if (selectedType === 'center') {
             const cn = document.getElementById('centerName').value.trim();
-            const ct = document.getElementById('centerType').value;
+            const ct = document.getElementById('centerType').value.trim();
             if (!cn || !ct) {
                 errorMsg.textContent = 'Tafadhali jaza Jina la Kituo na Aina ya Kituo.';
                 errorMsg.classList.add('show');
@@ -607,7 +811,7 @@
 
         if (selectedType === 'center') {
             message += `\n*Jina la Kituo:* ${document.getElementById('centerName').value.trim()}\n`;
-            message += `*Aina ya Kituo:* ${document.getElementById('centerType').value}\n`;
+            message += `*Aina ya Kituo:* ${document.getElementById('centerType').value.trim()}\n`;
             const peopleCount = document.getElementById('peopleCount').value;
             if (peopleCount) message += `*Idadi ya Watu:* ${peopleCount}\n`;
             const needs = document.getElementById('needs').value.trim();
