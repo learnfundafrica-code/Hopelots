@@ -356,7 +356,6 @@
     <div class="container">
         <div class="form-card">
 
-            <!-- SUCCESS -->
             <div class="success-message" id="successMsg">
                 <i class="fab fa-whatsapp success-icon"></i>
                 <h3>WhatsApp inafunguka...</h3>
@@ -364,7 +363,6 @@
                 <a href="index.html" class="btn">← Rudi Mwanzo</a>
             </div>
 
-            <!-- FORM -->
             <div id="formBody">
                 <h2>Tuambie kuhusu wewe</h2>
                 <p>Jaza fomu hapa chini. Unapowasilisha, maelezo yako yanatumwa kwenye WhatsApp yetu — hakuna barua pepe, hakuna kusubiri.</p>
@@ -406,7 +404,6 @@
                         <input type="text" id="location" required placeholder="mfano: Dar es Salaam, Tanzania">
                     </div>
 
-                    <!-- Center fields -->
                     <div id="centerFields">
                         <div class="form-group">
                             <label>Jina la Kituo <span class="req">*</span></label>
@@ -435,7 +432,6 @@
                         </div>
                     </div>
 
-                    <!-- Volunteer fields -->
                     <div id="volunteerFields" style="display: none;">
                         <div class="form-group">
                             <label>Ungependa kusaidiaje? <span class="req">*</span></label>
@@ -522,10 +518,6 @@
 </footer>
 
 <script>
-    // ══════════════════════════════════════════════════════════════
-    // NAMBA YA WHATSAPP — format kimataifa, bila +, bila 0 mwanzoni
-    // 0610222824 → 255610222824
-    // ══════════════════════════════════════════════════════════════
     const WHATSAPP_NUMBER = "255610222824";
 
     const mmBtn = document.getElementById('mobileMenuBtn');
@@ -549,7 +541,6 @@
         localStorage.setItem('hopelots-theme', currentTheme);
     };
 
-    // Type selector
     let selectedType = 'center';
     const typeCenter = document.getElementById('typeCenter');
     const typeVolunteer = document.getElementById('typeVolunteer');
@@ -570,7 +561,6 @@
     typeCenter.onclick = () => setType('center');
     typeVolunteer.onclick = () => setType('volunteer');
 
-    // Form submission → WhatsApp
     document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault();
 
