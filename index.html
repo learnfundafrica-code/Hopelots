@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HopeLots — Tumaini Kwa Vitendo.</title>
+    <meta name="description" content="HopeLots ni jukwaa la kidijitali la kibinadamu linalounganisha vituo vya huduma vilivyothibitishwa na wafadhili, wajitolea na washirika kote Afrika. Dhana / Kabla ya Majaribio.">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HopeLots — Tumaini Kwa Vitendo.">
+    <meta property="og:description" content="Kuwezesha vituo vya huduma vilivyothibitishwa kuunganishwa na wafadhili, wajitolea na washirika kote Afrika.">
+    <meta property="og:image" content="https://i.postimg.cc/NF25k0Cp/icon.png">
+
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #1a3a6b;
+            --primary-dark: #122a4d;
+            --secondary: #4a9c2e;
+            --secondary-dark: #3a7d22;
+            --accent: #e6af2e;
+            --dark: #0f1f1a;
+            --light: #f7f9f6;
+            --gray: #6b7280;
+            --gray-light: #e6eae2;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
+            --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
+            --radius: 18px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --dark: #f5f7f4;
+            --light: #0b1410;
+            --white: #142019;
+            --gray: #a3b1a5;
+            --gray-light: #223029;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+            color: var(--dark);
+            background-color: var(--light);
+            transition: var(--transition);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        /* HEADER */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky; top: 0; z-index: 1000;
+            transition: var(--transition);
+        }
+        .header-content {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 0;
+        }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo img { height: 46px; width: auto; }
+        .logo-text h1 {
+            font-size: 20px; font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .logo-text p { font-size: 11.5px; color: var(--gray); font-weight: 500; }
+        nav ul { display: flex; list-style: none; gap: 26px; align-items: center; }
+        nav a {
+            text-decoration: none; color: var(--dark);
+            font-weight: 500; font-size: 14px;
+            transition: var(--transition);
+        }
+        nav a:hover { color: var(--primary); }
+        nav a.active { color: var(--primary); font-weight: 700; }
+        .nav-cta {
+            background-color: var(--primary); color: var(--white) !important;
+            padding: 10px 20px; border-radius: 10px;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+        .nav-cta:hover {
+            background-color: var(--white);
+            color: var(--primary) !important;
+            transform: translateY(-2px);
+        }
+        .mobile-menu-btn {
+            display: none; background: none; border: none;
+            font-size: 22px; color: var(--dark); cursor: pointer;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); z-index: 999;
+        }
+        .mobile-menu {
+            position: fixed; top: 0; right: -320px; width: 300px; height: 100%;
+            background: var(--white); z-index: 1000; transition: var(--transition);
+            padding: 80px 28px 30px; box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu li { margin-bottom: 12px; }
+        .mobile-menu a {
+            text-decoration: none; color: var(--dark); font-size: 16px;
+            font-weight: 500; display: block; padding: 12px 0;
+            border-bottom: 1px solid var(--gray-light);
+        }
+        .mobile-menu-close {
+            position: absolute; top: 22px; right: 22px;
+            background: none; border: none; font-size: 22px; color: var(--dark); cursor: pointer;
+        }
+
+        /* THEME TOGGLE */
+        #theme {
+            position: fixed; bottom: 24px; right: 24px; width: 48px; height: 48px;
+            border-radius: 50%; background: var(--primary); color: white;
+            border: none; cursor: pointer; z-index: 1500;
+            box-shadow: var(--shadow-lg); transition: var(--transition);
+        }
+        #theme:hover { background: var(--primary-dark); transform: scale(1.06); }
+
+        /* HERO */
+        .hero {
+            padding: 90px 0 70px;
+            background: linear-gradient(135deg, #f0f5ee 0%, #eaf0f8 100%);
+            text-align: center;
+        }
+        [data-theme="dark"] .hero { background: linear-gradient(135deg, #0f1a26, #142019); }
+        .hero-eyebrow {
+            display: inline-block; font-size: 12.5px; font-weight: 700;
+            color: var(--secondary); text-transform: uppercase;
+            letter-spacing: 0.14em; margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: 3rem; font-weight: 800; letter-spacing: -0.03em;
+            margin-bottom: 18px; line-height: 1.15;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: var(--gray); max-width: 640px; margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+        /* BUTTONS */
+        .btn {
+            padding: 13px 28px; border-radius: 10px; font-weight: 600;
+            text-decoration: none; display: inline-block;
+            transition: var(--transition); font-size: 14.5px;
+            cursor: pointer; border: none; text-align: center;
+        }
+        .btn-primary { background-color: var(--primary); color: white; }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .btn-secondary { background-color: var(--secondary); color: white; }
+        .btn-secondary:hover { background-color: var(--secondary-dark); transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; transform: translateY(-3px); }
+        .btn-outline-light { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline-light:hover { background: white; color: var(--primary); }
+
+        /* SECTIONS */
+        .section { padding: 70px 0; }
+        .section-alt { background: var(--gray-light); }
+        [data-theme="dark"] .section-alt { background: rgba(255,255,255,0.03); }
+        .section-header { text-align: center; margin-bottom: 46px; }
+        .section-title { font-size: 2rem; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .section-subtitle { color: var(--gray); max-width: 600px; margin: 0 auto; }
+
+        /* PILLARS */
+        .pillars {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .pillar {
+            background: var(--white); padding: 34px 28px;
+            border-radius: var(--radius); box-shadow: var(--shadow);
+            transition: var(--transition); border-top: 4px solid var(--primary);
+            text-align: center;
+        }
+        .pillar:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .pillar-icon {
+            width: 64px; height: 64px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white; display: flex; align-items: center; justify-content: center;
+            font-size: 26px; margin: 0 auto 18px;
+        }
+        .pillar h3 { font-size: 1.15rem; margin-bottom: 10px; font-weight: 700; }
+        .pillar p { color: var(--gray); font-size: 0.93rem; }
+
+        /* STATUS */
+        .status-card {
+            background: var(--white); border-radius: 22px;
+            padding: 40px 32px; box-shadow: var(--shadow);
+            max-width: 680px; margin: 0 auto; text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+        .status-card i.lead {
+            font-size: 40px; color: var(--accent); margin-bottom: 14px; display: inline-block;
+        }
+        .status-card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+        .status-card p { color: var(--gray); font-size: 0.95rem; margin-bottom: 20px; }
+        .status-badge {
+            display: inline-block; background: rgba(230,175,46,0.14);
+            color: #8a6414; padding: 8px 18px; border-radius: 50px;
+            font-size: 12.5px; font-weight: 700;
+            letter-spacing: 0.05em; text-transform: uppercase;
+        }
+        [data-theme="dark"] .status-badge { background: rgba(230,175,46,0.2); color: var(--accent); }
+
+        /* WHATSAPP CTA */
+        .wa-cta {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border-radius: 24px; padding: 52px 40px;
+            text-align: center;
+        }
+        .wa-cta h2 { font-size: 1.85rem; margin-bottom: 14px; font-weight: 800; }
+        .wa-cta p { max-width: 600px; margin: 0 auto 26px; opacity: 0.92; }
+        .wa-cta .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+        .btn-whatsapp {
+            background: #25D366; color: white; border: 2px solid #25D366;
+            display: inline-flex; align-items: center; gap: 10px;
+        }
+        .btn-whatsapp:hover { background: #1ebe5d; border-color: #1ebe5d; }
+
+        /* FOOTER */
+        footer { background: var(--dark); color: white; padding: 60px 0 28px; }
+        [data-theme="dark"] footer { background: #060a08; }
+        .footer-content {
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+            gap: 40px; margin-bottom: 40px;
+        }
+        .footer-col h3 { font-size: 1rem; margin-bottom: 18px; }
+        .footer-col p, .footer-col li { color: #c6cfc8; font-size: 13.5px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: #c6cfc8; text-decoration: none; transition: var(--transition); }
+        .footer-col a:hover { color: white; padding-left: 4px; }
+        .footer-col .brand-line { font-weight: 600; color: white; margin-bottom: 10px; }
+        .footer-col .status-note { font-size: 12px; color: #8a9aa8; margin-top: 8px; }
+        .social-links { display: flex; gap: 12px; margin-top: 16px; }
+        .social-links a {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none; transition: var(--transition);
+        }
+        .social-links a:hover { background: var(--secondary); transform: translateY(-3px); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 24px; text-align: center;
+            color: #8a9aa8; font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) { .footer-content { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.1rem; }
+            .hero { padding: 60px 0 50px; }
+            .section { padding: 55px 0; }
+            .section-title { font-size: 1.6rem; }
+            .wa-cta { padding: 40px 24px; }
+            .wa-cta h2 { font-size: 1.5rem; }
+            .footer-content { grid-template-columns: 1fr; gap: 28px; }
+        }
+        @media (max-width: 480px) { .hero h1 { font-size: 1.8rem; } }
+    </style>
+</head>
+<body>
+
+<button id="theme" title="Badilisha Mwonekano"><i class="fas fa-moon"></i></button>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
+                <div class="logo-text">
+                    <h1>HopeLots</h1>
+                    <p>Tumaini Kwa Vitendo.</p>
+                </div>
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Mwanzo</a></li>
+                    <li><a href="centers.html">Vituo</a></li>
+                    <li><a href="partners.html">Washirika</a></li>
+                    <li><a href="register.html" class="nav-cta">Jisajili</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+    <ul>
+        <li><a href="index.html">Mwanzo</a></li>
+        <li><a href="centers.html">Vituo</a></li>
+        <li><a href="gallery.html">Picha</a></li>
+        <li><a href="partners.html">Washirika</a></li>
+        <li><a href="about.html">Kuhusu</a></li>
+        <li><a href="register.html">Jisajili</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <span class="hero-eyebrow">Dhana / Kabla ya Majaribio</span>
+        <h1>Tumaini Kwa Vitendo.</h1>
+        <p>Jukwaa la kidijitali la kibinadamu linalopendekezwa kuunganisha vituo vya huduma vilivyothibitishwa na wafadhili, wajitolea na washirika kote Afrika — kwa uwazi na heshima katika kila hatua.</p>
+        <div class="hero-btns">
+            <a href="register.html" class="btn btn-primary"><i class="fas fa-plus-circle"></i> Sajili Kituo Chako</a>
+            <a href="about.html" class="btn btn-outline">Jifunze Zaidi</a>
+        </div>
+    </div>
+</section>
+
+<!-- PILLARS -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="hero-eyebrow">Mkabala Wetu</span>
+            <h2 class="section-title">Hatua Tatu Rahisi</h2>
+            <p class="section-subtitle">Gundua, saidia, na fuatilia — yote mahali pamoja.</p>
+        </div>
+        <div class="pillars">
+            <div class="pillar">
+                <div class="pillar-icon"><i class="fas fa-compass"></i></div>
+                <h3>Gundua</h3>
+                <p>Pata vituo vya huduma vilivyothibitishwa karibu nawe au kote barani — kwa uwazi kuhusu wao ni nani na wanahitaji nini.</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                <h3>Saidia</h3>
+                <p>Changia mahitaji mahususi au panga ziara. Chagua jinsi unavyotaka kutoa — muda, rasilimali, au vyote viwili.</p>
+            </div>
+            <div class="pillar">
+                <div class="pillar-icon"><i class="fas fa-route"></i></div>
+                <h3>Fuatilia</h3>
+                <p>Fuatilia matokeo. Ona kile msaada wako umewezesha — kwa kumbukumbu za uwazi na kumbukumbu za kudumu.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATUS -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="status-card">
+            <i class="fas fa-seedling lead"></i>
+            <h3>Tulipo Sasa</h3>
+            <p>HopeLots kwa sasa iko katika hatua ya dhana na kabla ya majaribio. Tunajenga msingi — ushirikiano, muundo, na modeli — kabla ya uzinduzi wowote wa umma. Tuko wazi kuhusu hilo.</p>
+            <span class="status-badge"><i class="fas fa-flask"></i> Dhana / Kabla ya Majaribio</span>
+        </div>
+    </div>
+</section>
+
+<!-- WHATSAPP CTA -->
+<section class="section">
+    <div class="container">
+        <div class="wa-cta">
+            <h2>Kuwa Sehemu ya Mwanzo</h2>
+            <p>Iwe unaendesha kituo, unataka kujitolea, au unaamini katika maono — kuna nafasi yako hapa. Wasiliana nasi moja kwa moja kwenye WhatsApp.</p>
+            <div class="btns">
+                <a href="register.html" class="btn btn-outline-light">Jisajili Sasa</a>
+                <a href="https://wa.me/255610222824?text=Habari%20HopeLots%2C%20ningependa%20kujua%20zaidi." target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Ongea kwenye WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots" style="height:42px; margin-bottom:14px; filter: brightness(0) invert(1);">
+                <p class="brand-line">HopeLots</p>
+                <p>Tumaini Kwa Vitendo.</p>
+                <p class="status-note">Dhana / Kabla ya Majaribio</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Gundua</h3>
+                <ul>
+                    <li><a href="index.html">Mwanzo</a></li>
+                    <li><a href="centers.html">Vituo</a></li>
+                    <li><a href="gallery.html">Picha</a></li>
+                    <li><a href="partners.html">Washirika</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Shiriki</h3>
+                <ul>
+                    <li><a href="register.html">Sajili Kituo</a></li>
+                    <li><a href="register.html">Kuwa Mjitolea</a></li>
+                    <li><a href="partners.html">Shirikiana Nasi</a></li>
+                    <li><a href="about.html">Kuhusu</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Mawasiliano</h3>
+                <ul>
+                    <li><i class="fab fa-whatsapp"></i> +255 610 222 824</li>
+                    <li><i class="fas fa-envelope"></i> emmanuelbrayson24@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Tanzania · Kitovu cha Afrika</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 HopeLots. Pendekezo la Dhana — Chini ya Mapitio na Idhini ya Wadau.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const mmBtn = document.getElementById('mobileMenuBtn');
+    const mm = document.getElementById('mobileMenu');
+    const mmOverlay = document.getElementById('mobileMenuOverlay');
+    const mmClose = document.getElementById('mobileMenuClose');
+    if (mmBtn) mmBtn.onclick = () => { mm.classList.add('active'); mmOverlay.style.display = 'block'; document.body.style.overflow = 'hidden'; };
+    const closeMM = () => { mm.classList.remove('active'); mmOverlay.style.display = 'none'; document.body.style.overflow = 'auto'; };
+    if (mmClose) mmClose.onclick = closeMM;
+    if (mmOverlay) mmOverlay.onclick = closeMM;
+    document.querySelectorAll('.mobile-menu a').forEach(a => a.onclick = closeMM);
+
+    let currentTheme = localStorage.getItem('hopelots-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', currentTheme);
+    const themeBtn = document.getElementById('theme');
+    themeBtn.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    themeBtn.onclick = () => {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeBtn.innerHTML = currentTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        localStorage.setItem('hopelots-theme', currentTheme);
+    };
+</script>
+</body>
+</html>
