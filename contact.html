@@ -4,89 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Wasiliana — HopeLots</title>
-    <meta name="description" content="Wasiliana na HopeLots kwa WhatsApp, barua pepe, au simu. Tuko tayari kukusaidia.">
+    <meta name="description" content="Wasiliana na HopeLots kwa WhatsApp, barua pepe, au simu.">
     <meta name="robots" content="index, follow">
-
     <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         :root {
-            --primary: #1a3a6b;
-            --primary-dark: #122a4d;
-            --secondary: #4a9c2e;
-            --secondary-dark: #3a7d22;
-            --accent: #e6af2e;
-            --dark: #0f1f1a;
-            --light: #f7f9f6;
-            --gray: #6b7280;
-            --gray-light: #e6eae2;
-            --white: #ffffff;
+            --primary: #1a3a6b; --primary-dark: #122a4d;
+            --secondary: #4a9c2e; --secondary-dark: #3a7d22;
+            --accent: #e6af2e; --dark: #0f1f1a; --light: #f7f9f6;
+            --gray: #6b7280; --gray-light: #e6eae2; --white: #ffffff;
             --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
             --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
             --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
-            --radius: 18px;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 18px;
-            --radius-full: 9999px;
-            --transition: all 0.3s ease;
-            --transition-fast: 0.15s ease;
-            --nav-height: 72px;
-            --header-height: 64px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+            --transition: all 0.3s ease; --transition-fast: 0.15s ease;
+            --nav-height: 72px; --header-height: 64px;
             --safe-bottom: env(safe-area-inset-bottom, 0px);
             --whatsapp: #25D366;
         }
-
         [data-theme="dark"] {
-            --dark: #f5f7f4;
-            --light: #0b1410;
-            --white: #142019;
-            --gray: #a3b1a5;
-            --gray-light: #223029;
+            --dark: #f5f7f4; --light: #0b1410; --white: #142019;
+            --gray: #a3b1a5; --gray-light: #223029;
         }
-
         html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-
         body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.65;
-            color: var(--dark);
+            font-family: 'Inter', sans-serif; line-height: 1.65; color: var(--dark);
             background-color: var(--light);
             padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
-            transition: var(--transition);
-            overflow-x: hidden;
+            transition: var(--transition); overflow-x: hidden;
         }
-
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--light); }
         ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: var(--radius-full); }
-
         .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
         @media (min-width: 600px) { .container { max-width: 600px; } }
         @media (min-width: 900px) { .container { max-width: 900px; } }
-
-        /* HEADER */
         .app-header {
             position: sticky; top: 0; z-index: 100;
-            background: var(--white);
-            backdrop-filter: blur(20px);
+            background: var(--white); backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--gray-light);
             padding: 0 16px; height: var(--header-height);
             display: flex; align-items: center; justify-content: space-between;
             transition: var(--transition);
         }
-        .app-header .logo {
-            display: flex; align-items: center; gap: 10px;
-            text-decoration: none; color: var(--dark);
-        }
+        .app-header .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
         .app-header .logo img { height: 38px; width: auto; }
         .app-header .logo-text h1 {
             font-size: 1.15rem; font-weight: 800;
@@ -98,91 +65,59 @@
         .header-actions { display: flex; align-items: center; gap: 8px; }
         .header-btn {
             width: 40px; height: 40px; border-radius: 50%;
-            border: 1px solid var(--gray-light);
-            background: var(--white); color: var(--dark);
+            border: 1px solid var(--gray-light); background: var(--white); color: var(--dark);
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: var(--transition-fast); font-size: 1rem;
         }
         .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* PAGE HERO */
-        .page-hero {
-            padding: 24px 0 16px;
-            text-align: center;
-        }
+        .page-hero { padding: 24px 0 16px; text-align: center; }
         .page-hero .page-eyebrow {
             display: inline-block; font-size: 0.7rem; font-weight: 700;
             color: var(--secondary); text-transform: uppercase;
             letter-spacing: 0.1em; margin-bottom: 8px;
         }
         .page-hero h1 {
-            font-size: 1.5rem; font-weight: 800;
-            margin-bottom: 6px;
+            font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .page-hero p { color: var(--gray); font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
-
-        /* CONTACT CARDS */
         .contact-card {
             background: var(--white); border-radius: var(--radius-lg);
-            padding: 20px;
-            border: 1px solid var(--gray-light);
-            box-shadow: var(--shadow);
-            margin: 12px 0;
-            text-align: center;
-            transition: var(--transition-fast);
+            padding: 20px; border: 1px solid var(--gray-light);
+            box-shadow: var(--shadow); margin: 12px 0;
+            text-align: center; transition: var(--transition-fast);
         }
-        .contact-card:hover {
-            border-color: var(--primary);
-            box-shadow: var(--shadow-lg);
-        }
-        .contact-card .icon {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
+        .contact-card:hover { border-color: var(--primary); box-shadow: var(--shadow-lg); }
+        .contact-card .icon { font-size: 2.5rem; margin-bottom: 10px; }
         .contact-card .icon.whatsapp { color: var(--whatsapp); }
         .contact-card .icon.email { color: var(--primary); }
         .contact-card .icon.phone { color: var(--accent); }
         .contact-card h3 { font-size: 1rem; margin-bottom: 4px; font-weight: 700; }
-        .contact-card p {
-            color: var(--gray); font-size: 0.8rem;
-            margin-bottom: 12px;
-        }
+        .contact-card p { color: var(--gray); font-size: 0.8rem; margin-bottom: 12px; }
         .contact-card .contact-value {
             font-size: 1rem; font-weight: 700;
             color: var(--primary); margin: 8px 0 14px;
         }
         .contact-card .btn-contact {
-            width: 100%; padding: 12px;
-            border: none; border-radius: var(--radius-md);
-            font-size: 0.9rem; font-weight: 600;
-            cursor: pointer; transition: var(--transition-fast);
-            font-family: inherit; color: white;
-            display: flex; align-items: center; justify-content: center;
-            gap: 8px;
+            width: 100%; padding: 12px; border: none; border-radius: var(--radius-md);
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+            transition: var(--transition-fast); font-family: inherit; color: white;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .contact-card .btn-contact.whatsapp { background: var(--whatsapp); }
         .contact-card .btn-contact.whatsapp:hover { background: #1da851; }
         .contact-card .btn-contact.primary {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
         }
-        .contact-card .btn-contact.primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        /* HOURS */
+        .contact-card .btn-contact.primary:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
         .hours-card {
             background: var(--white); border-radius: var(--radius-lg);
-            padding: 16px 20px;
-            border: 1px solid var(--gray-light);
-            box-shadow: var(--shadow);
-            margin: 12px 0;
+            padding: 16px 20px; border: 1px solid var(--gray-light);
+            box-shadow: var(--shadow); margin: 12px 0;
         }
         .hours-card h3 {
-            font-size: 0.95rem; margin-bottom: 10px;
-            font-weight: 700;
+            font-size: 0.95rem; margin-bottom: 10px; font-weight: 700;
             display: flex; align-items: center; gap: 8px;
         }
         .hours-card .hour-row {
@@ -194,12 +129,9 @@
         .hours-card .hour-row .day { color: var(--gray); }
         .hours-card .hour-row .time { font-weight: 600; }
         .hours-card .hour-row .time.closed { color: #dc2626; }
-
-        /* BOTTOM NAV */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-            background: var(--white);
-            backdrop-filter: blur(20px);
+            background: var(--white); backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid var(--gray-light);
             display: flex; justify-content: space-around; align-items: center;
@@ -219,61 +151,14 @@
             background: none; border: none; color: var(--gray);
             font-size: 0.6rem; font-weight: 500; cursor: pointer;
             padding: 4px 10px; transition: var(--transition-fast);
-            position: relative; font-family: inherit;
-            text-decoration: none; min-width: 56px;
+            position: relative; font-family: inherit; text-decoration: none; min-width: 56px;
         }
         .nav-item .nav-icon { font-size: 1.25rem; transition: var(--transition-fast); }
         .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
         .nav-item.active { color: var(--primary); }
         .nav-item.active .nav-icon { transform: translateY(-3px); }
         .nav-item:active { transform: scale(0.92); }
-
-        /* FOOTER */
-        .app-footer {
-            background: var(--dark); color: white;
-            padding: 32px 16px 16px;
-            margin-top: 20px;
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-        }
-        [data-theme="dark"] .app-footer { background: #060a08; }
-        .footer-content { max-width: 480px; margin: 0 auto; }
-        .footer-brand {
-            display: flex; align-items: center; gap: 10px;
-            margin-bottom: 16px;
-        }
-        .footer-brand img { height: 36px; filter: brightness(0) invert(1); }
-        .footer-brand h3 { font-size: 1rem; font-weight: 700; }
-        .footer-brand p { font-size: 0.75rem; opacity: 0.7; }
-        .footer-links {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-            margin: 16px 0;
-        }
-        .footer-col h4 { font-size: 0.8rem; margin-bottom: 8px; opacity: 0.9; }
-        .footer-col ul { list-style: none; }
-        .footer-col li { margin-bottom: 6px; }
-        .footer-col a {
-            color: #c6cfc8; text-decoration: none; font-size: 0.8rem;
-            transition: var(--transition-fast);
-        }
-        .footer-col a:hover { color: white; }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 12px; margin-top: 12px;
-            text-align: center; font-size: 0.72rem; opacity: 0.7;
-        }
-        .footer-social { display: flex; gap: 10px; margin-top: 12px; }
-        .footer-social a {
-            width: 34px; height: 34px; border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
-            color: white; text-decoration: none;
-            transition: var(--transition-fast); font-size: 0.85rem;
-        }
-        .footer-social a:hover { background: var(--secondary); transform: translateY(-2px); }
-
-        @media (max-width: 380px) {
-            .page-hero h1 { font-size: 1.3rem; }
-        }
+        @media (max-width: 380px) { .page-hero h1 { font-size: 1.3rem; } }
     </style>
 </head>
 <body>
@@ -281,10 +166,7 @@
 <header class="app-header">
     <a href="index.html" class="logo">
         <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
-        <div class="logo-text">
-            <h1>HopeLots</h1>
-            <p>Tumaini Kwa Vitendo.</p>
-        </div>
+        <div class="logo-text"><h1>HopeLots</h1><p>Tumaini Kwa Vitendo.</p></div>
     </a>
     <div class="header-actions">
         <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
@@ -294,14 +176,12 @@
 </header>
 
 <main class="container">
-
     <div class="page-hero">
         <span class="page-eyebrow">Mawasiliano</span>
         <h1>Wasiliana Nasi</h1>
         <p>Tupatie ujumbe, tutakujibu haraka.</p>
     </div>
 
-    <!-- WHATSAPP -->
     <div class="contact-card">
         <div class="icon whatsapp"><i class="fab fa-whatsapp"></i></div>
         <h3>WhatsApp</h3>
@@ -312,7 +192,6 @@
         </button>
     </div>
 
-    <!-- EMAIL -->
     <div class="contact-card">
         <div class="icon email"><i class="fas fa-envelope"></i></div>
         <h3>Barua Pepe</h3>
@@ -323,7 +202,6 @@
         </button>
     </div>
 
-    <!-- PHONE -->
     <div class="contact-card">
         <div class="icon phone"><i class="fas fa-phone"></i></div>
         <h3>Simu</h3>
@@ -334,7 +212,6 @@
         </button>
     </div>
 
-    <!-- HOURS -->
     <div class="hours-card">
         <h3><i class="fas fa-clock"></i> Saa za Kazi</h3>
         <div class="hour-row">
@@ -350,49 +227,7 @@
             <span class="time closed">Imefungwa</span>
         </div>
     </div>
-
 </main>
-
-<footer class="app-footer">
-    <div class="footer-content">
-        <div class="footer-brand">
-            <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
-            <div>
-                <h3>HopeLots</h3>
-                <p>Tumaini Kwa Vitendo.</p>
-            </div>
-        </div>
-        <div class="footer-links">
-            <div class="footer-col">
-                <h4>Gundua</h4>
-                <ul>
-                    <li><a href="index.html">Mwanzo</a></li>
-                    <li><a href="centers.html">Vituo</a></li>
-                    <li><a href="map.html">Ramani</a></li>
-                    <li><a href="about.html">Kuhusu</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Shiriki</h4>
-                <ul>
-                    <li><a href="register.html">Jisajili</a></li>
-                    <li><a href="partners.html">Washirika</a></li>
-                    <li><a href="contact.html">Wasiliana</a></li>
-                    <li><a href="https://wa.me/255610222824" target="_blank">WhatsApp</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-social">
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 HopeLots. Pendekezo la Dhana.</p>
-        </div>
-    </div>
-</footer>
 
 <nav class="bottom-nav">
     <a href="index.html" class="nav-item">
@@ -437,7 +272,6 @@
             document.documentElement.setAttribute('data-theme', 'dark');
             document.getElementById('themeIcon').className = 'fas fa-sun';
         }
-        console.log('📞 HopeLots contact.html loaded (app-like)');
     });
 </script>
 </body>
