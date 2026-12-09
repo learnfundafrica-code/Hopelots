@@ -4,90 +4,56 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Vituo — HopeLots</title>
-    <meta name="description" content="Gundua vituo vya huduma vilivyothibitishwa kwenye HopeLots — nyumba za watoto yatima, nyumba za wazee, msaada wa ulemavu, vituo vya matibabu na miradi ya elimu kote Afrika.">
+    <meta name="description" content="Gundua vituo vya huduma vilivyothibitishwa kwenye HopeLots.">
     <meta name="robots" content="index, follow">
-
     <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
         :root {
-            --primary: #1a3a6b;
-            --primary-dark: #122a4d;
-            --primary-light: #2c5290;
-            --secondary: #4a9c2e;
-            --secondary-dark: #3a7d22;
-            --secondary-light: #6fbf4f;
-            --accent: #e6af2e;
-            --dark: #0f1f1a;
-            --light: #f7f9f6;
-            --gray: #6b7280;
-            --gray-light: #e6eae2;
-            --white: #ffffff;
+            --primary: #1a3a6b; --primary-dark: #122a4d;
+            --secondary: #4a9c2e; --secondary-dark: #3a7d22;
+            --accent: #e6af2e; --dark: #0f1f1a; --light: #f7f9f6;
+            --gray: #6b7280; --gray-light: #e6eae2; --white: #ffffff;
             --shadow: 0 4px 6px -1px rgba(0,0,0,0.06);
             --shadow-lg: 0 20px 30px -12px rgba(0,0,0,0.12);
             --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
-            --radius: 18px;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 18px;
-            --radius-full: 9999px;
-            --transition: all 0.3s ease;
-            --transition-fast: 0.15s ease;
-            --nav-height: 72px;
-            --header-height: 64px;
+            --radius-sm: 8px; --radius-md: 12px; --radius-lg: 18px; --radius-full: 9999px;
+            --transition: all 0.3s ease; --transition-fast: 0.15s ease;
+            --nav-height: 72px; --header-height: 64px;
             --safe-bottom: env(safe-area-inset-bottom, 0px);
+            --whatsapp: #25D366;
         }
-
         [data-theme="dark"] {
-            --dark: #f5f7f4;
-            --light: #0b1410;
-            --white: #142019;
-            --gray: #a3b1a5;
-            --gray-light: #223029;
+            --dark: #f5f7f4; --light: #0b1410; --white: #142019;
+            --gray: #a3b1a5; --gray-light: #223029;
         }
-
         html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-
         body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.65;
-            color: var(--dark);
+            font-family: 'Inter', sans-serif; line-height: 1.65; color: var(--dark);
             background-color: var(--light);
             padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
-            transition: var(--transition);
-            overflow-x: hidden;
+            transition: var(--transition); overflow-x: hidden;
         }
-
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--light); }
         ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: var(--radius-full); }
-
         .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
         @media (min-width: 600px) { .container { max-width: 600px; } }
         @media (min-width: 900px) { .container { max-width: 900px; } }
-
-        /* HEADER */
         .app-header {
             position: sticky; top: 0; z-index: 100;
-            background: var(--white);
-            backdrop-filter: blur(20px);
+            background: var(--white); backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--gray-light);
             padding: 0 16px; height: var(--header-height);
             display: flex; align-items: center; justify-content: space-between;
             transition: var(--transition);
         }
-        .app-header .logo {
-            display: flex; align-items: center; gap: 10px;
-            text-decoration: none; color: var(--dark);
-        }
+        .app-header .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
         .app-header .logo img { height: 38px; width: auto; }
         .app-header .logo-text h1 {
             font-size: 1.15rem; font-weight: 800;
@@ -99,37 +65,27 @@
         .header-actions { display: flex; align-items: center; gap: 8px; }
         .header-btn {
             width: 40px; height: 40px; border-radius: 50%;
-            border: 1px solid var(--gray-light);
-            background: var(--white); color: var(--dark);
+            border: 1px solid var(--gray-light); background: var(--white); color: var(--dark);
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: var(--transition-fast); font-size: 1rem;
         }
         .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* PAGE HERO */
-        .page-hero {
-            padding: 24px 0 16px;
-            text-align: center;
-        }
+        .page-hero { padding: 24px 0 16px; text-align: center; }
         .page-hero .page-eyebrow {
             display: inline-block; font-size: 0.7rem; font-weight: 700;
             color: var(--secondary); text-transform: uppercase;
             letter-spacing: 0.1em; margin-bottom: 8px;
         }
         .page-hero h1 {
-            font-size: 1.5rem; font-weight: 800;
-            margin-bottom: 6px;
+            font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .page-hero p { color: var(--gray); font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
-
-        /* EMPTY STATE */
         .empty-state {
             text-align: center; padding: 30px 20px;
             background: var(--white); border-radius: var(--radius-lg);
-            border: 1px solid var(--gray-light);
-            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-light); box-shadow: var(--shadow);
             margin: 16px 0;
         }
         .empty-state .emoji { font-size: 3rem; margin-bottom: 12px; }
@@ -139,29 +95,20 @@
             display: inline-block; padding: 11px 22px;
             background: var(--primary); color: white;
             border-radius: var(--radius-md); text-decoration: none;
-            font-weight: 600; font-size: 0.85rem;
-            transition: var(--transition-fast);
+            font-weight: 600; font-size: 0.85rem; transition: var(--transition-fast);
         }
         .empty-state .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
-
-        /* CENTERS LIST */
-        .centers-list {
-            display: flex; flex-direction: column; gap: 12px;
-            margin: 16px 0;
-        }
+        .centers-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
         .center-card {
             background: var(--white); border-radius: var(--radius-md);
-            border: 1px solid var(--gray-light);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: var(--transition-fast);
+            border: 1px solid var(--gray-light); box-shadow: var(--shadow);
+            overflow: hidden; transition: var(--transition-fast);
             display: flex; flex-direction: column;
         }
         .center-card:hover { box-shadow: var(--shadow-lg); }
         .center-card .card-top {
             padding: 16px 16px 0;
-            display: flex; justify-content: space-between; align-items: flex-start;
-            gap: 12px;
+            display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
         }
         .center-card .icon-wrapper {
             width: 48px; height: 48px; border-radius: var(--radius-md);
@@ -170,74 +117,52 @@
             font-size: 1.3rem; flex-shrink: 0;
         }
         .center-card .type-badge {
-            display: inline-block;
-            background: rgba(74,156,46,0.12);
-            color: var(--secondary-dark);
-            padding: 3px 10px; border-radius: var(--radius-full);
-            font-size: 0.65rem; font-weight: 700;
+            display: inline-block; background: rgba(74,156,46,0.12);
+            color: var(--secondary-dark); padding: 3px 10px;
+            border-radius: var(--radius-full); font-size: 0.65rem; font-weight: 700;
             margin-bottom: 4px; text-transform: uppercase;
         }
-        [data-theme="dark"] .center-card .type-badge {
-            color: var(--secondary-light); background: rgba(74,156,46,0.18);
-        }
+        [data-theme="dark"] .center-card .type-badge { color: var(--secondary); background: rgba(74,156,46,0.18); }
         .center-card .verified-badge {
             display: inline-flex; align-items: center; gap: 3px;
-            background: #2563eb; color: white;
-            padding: 3px 10px; border-radius: var(--radius-full);
-            font-size: 0.65rem; font-weight: 700;
+            background: #2563eb; color: white; padding: 3px 10px;
+            border-radius: var(--radius-full); font-size: 0.65rem; font-weight: 700;
             text-transform: uppercase;
         }
-        .center-card .card-body {
-            padding: 8px 16px 16px;
-        }
-        .center-card h3 {
-            font-size: 1rem; font-weight: 700; margin-bottom: 4px;
-        }
+        .center-card .card-body { padding: 8px 16px 16px; }
+        .center-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
         .center-card .location {
             font-size: 0.8rem; color: var(--gray);
-            display: flex; align-items: center; gap: 4px;
-            margin-bottom: 8px;
+            display: flex; align-items: center; gap: 4px; margin-bottom: 8px;
         }
         .center-card .needs {
             font-size: 0.78rem; color: var(--gray);
             display: flex; align-items: flex-start; gap: 6px;
             padding: 8px 10px; background: var(--light);
-            border-radius: var(--radius-sm);
-            margin-bottom: 10px;
+            border-radius: var(--radius-sm); margin-bottom: 10px;
         }
         [data-theme="dark"] .center-card .needs { background: rgba(255,255,255,0.03); }
         .center-card .needs i { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
-        .center-card .card-actions {
-            display: flex; gap: 8px;
-        }
+        .center-card .card-actions { display: flex; gap: 8px; }
         .center-card .btn-view {
-            flex: 1; padding: 10px;
-            background: var(--primary); color: white;
-            border: none; border-radius: var(--radius-sm);
-            font-weight: 600; font-size: 0.8rem;
-            cursor: pointer; transition: var(--transition-fast);
-            font-family: inherit; text-decoration: none;
-            text-align: center;
+            flex: 1; padding: 10px; background: var(--primary); color: white;
+            border: none; border-radius: var(--radius-sm); font-weight: 600;
+            font-size: 0.8rem; cursor: pointer; transition: var(--transition-fast);
+            font-family: inherit; text-decoration: none; text-align: center;
             display: flex; align-items: center; justify-content: center; gap: 6px;
         }
         .center-card .btn-view:hover { background: var(--primary-dark); }
         .center-card .btn-wa {
-            flex: 1; padding: 10px;
-            background: #25D366; color: white;
-            border: none; border-radius: var(--radius-sm);
-            font-weight: 600; font-size: 0.8rem;
-            cursor: pointer; transition: var(--transition-fast);
-            font-family: inherit;
-            display: flex; align-items: center; justify-content: center; gap: 6px;
+            flex: 1; padding: 10px; background: #25D366; color: white;
+            border: none; border-radius: var(--radius-sm); font-weight: 600;
+            font-size: 0.8rem; cursor: pointer; transition: var(--transition-fast);
+            font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 6px;
         }
         .center-card .btn-wa:hover { background: #1da851; }
-
-        /* CTA */
         .cta-section {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white; border-radius: var(--radius-lg);
-            padding: 28px 22px; text-align: center;
-            margin: 20px 0;
+            padding: 28px 22px; text-align: center; margin: 20px 0;
         }
         .cta-section h2 { font-size: 1.2rem; margin-bottom: 6px; font-weight: 800; }
         .cta-section p { font-size: 0.85rem; opacity: 0.92; margin-bottom: 16px; }
@@ -246,20 +171,13 @@
             padding: 10px 18px; border-radius: var(--radius-md);
             font-weight: 600; font-size: 0.8rem; text-decoration: none;
             transition: var(--transition-fast); display: inline-flex;
-            align-items: center; gap: 6px; border: none; cursor: pointer;
-            font-family: inherit;
+            align-items: center; gap: 6px; border: none; cursor: pointer; font-family: inherit;
         }
-        .cta-section .btn-outline {
-            background: transparent; color: white;
-            border: 2px solid white;
-        }
+        .cta-section .btn-outline { background: transparent; color: white; border: 2px solid white; }
         .cta-section .btn-outline:hover { background: white; color: var(--primary); }
-
-        /* BOTTOM NAV */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-            background: var(--white);
-            backdrop-filter: blur(20px);
+            background: var(--white); backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-top: 1px solid var(--gray-light);
             display: flex; justify-content: space-around; align-items: center;
@@ -279,69 +197,20 @@
             background: none; border: none; color: var(--gray);
             font-size: 0.6rem; font-weight: 500; cursor: pointer;
             padding: 4px 10px; transition: var(--transition-fast);
-            position: relative; font-family: inherit;
-            text-decoration: none; min-width: 56px;
+            position: relative; font-family: inherit; text-decoration: none; min-width: 56px;
         }
         .nav-item .nav-icon { font-size: 1.25rem; transition: var(--transition-fast); }
         .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
         .nav-item.active { color: var(--primary); }
         .nav-item.active .nav-icon { transform: translateY(-3px); }
         .nav-item:active { transform: scale(0.92); }
-
-        /* FOOTER */
-        .app-footer {
-            background: var(--dark); color: white;
-            padding: 32px 16px 16px;
-            margin-top: 20px;
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-        }
-        [data-theme="dark"] .app-footer { background: #060a08; }
-        .footer-content { max-width: 480px; margin: 0 auto; }
-        .footer-brand {
-            display: flex; align-items: center; gap: 10px;
-            margin-bottom: 16px;
-        }
-        .footer-brand img { height: 36px; filter: brightness(0) invert(1); }
-        .footer-brand h3 { font-size: 1rem; font-weight: 700; }
-        .footer-brand p { font-size: 0.75rem; opacity: 0.7; }
-        .footer-links {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-            margin: 16px 0;
-        }
-        .footer-col h4 { font-size: 0.8rem; margin-bottom: 8px; opacity: 0.9; }
-        .footer-col ul { list-style: none; }
-        .footer-col li { margin-bottom: 6px; }
-        .footer-col a {
-            color: #c6cfc8; text-decoration: none; font-size: 0.8rem;
-            transition: var(--transition-fast);
-        }
-        .footer-col a:hover { color: white; }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 12px; margin-top: 12px;
-            text-align: center; font-size: 0.72rem; opacity: 0.7;
-        }
-        .footer-social { display: flex; gap: 10px; margin-top: 12px; }
-        .footer-social a {
-            width: 34px; height: 34px; border-radius: 50%;
-            background: rgba(255,255,255,0.1);
-            display: flex; align-items: center; justify-content: center;
-            color: white; text-decoration: none;
-            transition: var(--transition-fast); font-size: 0.85rem;
-        }
-        .footer-social a:hover { background: var(--secondary); transform: translateY(-2px); }
-
-        /* TOAST */
         .toast {
-            position: fixed; top: 80px; left: 50%;
-            transform: translateX(-50%); z-index: 400;
-            padding: 12px 20px; border-radius: var(--radius-md);
-            font-weight: 500; font-size: 0.85rem;
-            box-shadow: var(--shadow-xl);
+            position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+            z-index: 400; padding: 12px 20px; border-radius: var(--radius-md);
+            font-weight: 500; font-size: 0.85rem; box-shadow: var(--shadow-xl);
             animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             max-width: 90%; text-align: center;
-            display: flex; align-items: center; gap: 8px;
-            color: white;
+            display: flex; align-items: center; gap: 8px; color: white;
         }
         .toast-success { background: var(--secondary); }
         .toast-error { background: #ef4444; }
@@ -354,7 +223,6 @@
             from { opacity: 1; transform: translateX(-50%) translateY(0); }
             to { opacity: 0; transform: translateX(-50%) translateY(-30px); }
         }
-
         @media (max-width: 380px) {
             .page-hero h1 { font-size: 1.3rem; }
             .center-card h3 { font-size: 0.9rem; }
@@ -364,14 +232,10 @@
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="app-header">
     <a href="index.html" class="logo">
         <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
-        <div class="logo-text">
-            <h1>HopeLots</h1>
-            <p>Tumaini Kwa Vitendo.</p>
-        </div>
+        <div class="logo-text"><h1>HopeLots</h1><p>Tumaini Kwa Vitendo.</p></div>
     </a>
     <div class="header-actions">
         <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
@@ -380,21 +244,13 @@
     </div>
 </header>
 
-<!-- MAIN -->
 <main class="container">
-
     <div class="page-hero">
         <span class="page-eyebrow">Vituo Vilivyothibitishwa</span>
         <h1>Vituo vya Huduma</h1>
         <p>Orodha inayokua ya vituo vilivyothibitishwa kote Afrika.</p>
     </div>
-
-    <!-- CENTERS LIST -->
-    <div class="centers-list" id="centersList">
-        <!-- JavaScript itajaza hapa -->
-    </div>
-
-    <!-- CTA -->
+    <div class="centers-list" id="centersList"></div>
     <div class="cta-section">
         <h2>Je, unaendesha kituo?</h2>
         <p>Sajili kituo chako ili kujiunga na orodha ya HopeLots.</p>
@@ -404,52 +260,8 @@
             </a>
         </div>
     </div>
-
 </main>
 
-<!-- FOOTER -->
-<footer class="app-footer">
-    <div class="footer-content">
-        <div class="footer-brand">
-            <img src="https://i.postimg.cc/NF25k0Cp/icon.png" alt="HopeLots">
-            <div>
-                <h3>HopeLots</h3>
-                <p>Tumaini Kwa Vitendo.</p>
-            </div>
-        </div>
-        <div class="footer-links">
-            <div class="footer-col">
-                <h4>Gundua</h4>
-                <ul>
-                    <li><a href="index.html">Mwanzo</a></li>
-                    <li><a href="centers.html">Vituo</a></li>
-                    <li><a href="map.html">Ramani</a></li>
-                    <li><a href="about.html">Kuhusu</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Shiriki</h4>
-                <ul>
-                    <li><a href="register.html">Jisajili</a></li>
-                    <li><a href="partners.html">Washirika</a></li>
-                    <li><a href="contact.html">Wasiliana</a></li>
-                    <li><a href="https://wa.me/255610222824" target="_blank">WhatsApp</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-social">
-            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 HopeLots. Pendekezo la Dhana.</p>
-        </div>
-    </div>
-</footer>
-
-<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
     <a href="index.html" class="nav-item">
         <span class="nav-icon"><i class="fas fa-home"></i></span>
@@ -475,34 +287,25 @@
 
 <script>
     const WHATSAPP_NUMBER = "255610222824";
-
-    // Centers data (placeholder — unaweza kuongeza)
     const CENTERS = [];
 
     function renderCenters() {
         const list = document.getElementById('centersList');
         if (!list) return;
-
         if (CENTERS.length === 0) {
             list.innerHTML = `
                 <div class="empty-state">
                     <div class="emoji">🏢</div>
                     <h2>Hakuna vituo bado</h2>
                     <p>Tuko katika hatua ya kabla ya majaribio. Vituo vya kwanza vilivyothibitishwa vitaonekana hapa.</p>
-                    <a href="register.html" class="btn">
-                        <i class="fas fa-plus-circle"></i> Sajili Kituo Chako
-                    </a>
-                </div>
-            `;
+                    <a href="register.html" class="btn"><i class="fas fa-plus-circle"></i> Sajili Kituo Chako</a>
+                </div>`;
             return;
         }
-
         list.innerHTML = CENTERS.map(c => `
             <div class="center-card">
                 <div class="card-top">
-                    <div class="icon-wrapper">
-                        <i class="fas ${c.icon || 'fa-home'}"></i>
-                    </div>
+                    <div class="icon-wrapper"><i class="fas ${c.icon || 'fa-home'}"></i></div>
                     ${c.verified ? '<span class="verified-badge"><i class="fas fa-check-circle"></i> Imethibitishwa</span>' : ''}
                 </div>
                 <div class="card-body">
@@ -511,16 +314,11 @@
                     <div class="location"><i class="fas fa-map-pin"></i> ${c.location}</div>
                     <div class="needs"><i class="fas fa-hand-holding-heart"></i> ${c.needs}</div>
                     <div class="card-actions">
-                        <a href="contact.html" class="btn-view">
-                            <i class="fas fa-eye"></i> Maelezo
-                        </a>
-                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Habari, naomba maelezo kuhusu ' + c.name)}" target="_blank" class="btn-wa">
-                            <i class="fab fa-whatsapp"></i> Ulizia
-                        </a>
+                        <a href="contact.html" class="btn-view"><i class="fas fa-eye"></i> Maelezo</a>
+                        <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Habari, naomba maelezo kuhusu ' + c.name)}" target="_blank" class="btn-wa"><i class="fab fa-whatsapp"></i> Ulizia</a>
                     </div>
                 </div>
-            </div>
-        `).join('');
+            </div>`).join('');
     }
 
     function toggleTheme() {
@@ -543,7 +341,6 @@
             document.getElementById('themeIcon').className = 'fas fa-sun';
         }
         renderCenters();
-        console.log('🏢 HopeLots centers.html loaded (app-like)');
     });
 </script>
 </body>
