@@ -4,14 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ramani — HopeLots</title>
-    <meta name="description" content="Tazama vituo vya huduma kwenye ramani.">
+    <meta name="description" content="Ramani ya vituo vya huduma — inakuja hivi karibuni.">
     <meta name="robots" content="index, follow">
     <link rel="icon" type="image/png" href="https://i.postimg.cc/NF25k0Cp/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
@@ -39,9 +38,6 @@
             padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 20px);
             transition: var(--transition); overflow-x: hidden;
         }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: var(--light); }
-        ::-webkit-scrollbar-thumb { background: var(--gray-light); border-radius: var(--radius-full); }
         .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
         @media (min-width: 600px) { .container { max-width: 600px; } }
         @media (min-width: 900px) { .container { max-width: 900px; } }
@@ -52,15 +48,13 @@
             border-bottom: 1px solid var(--gray-light);
             padding: 0 16px; height: var(--header-height);
             display: flex; align-items: center; justify-content: space-between;
-            transition: var(--transition);
         }
         .app-header .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
         .app-header .logo img { height: 38px; width: auto; }
         .app-header .logo-text h1 {
             font-size: 1.15rem; font-weight: 800;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            line-height: 1.1;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1;
         }
         .app-header .logo-text p { font-size: 0.65rem; color: var(--gray); font-weight: 500; }
         .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -83,55 +77,50 @@
             -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
         .page-hero p { color: var(--gray); font-size: 0.9rem; max-width: 400px; margin: 0 auto; }
-        .map-controls {
-            display: flex; gap: 8px; margin-bottom: 12px;
-            overflow-x: auto; padding-bottom: 4px;
-        }
-        .map-controls::-webkit-scrollbar { display: none; }
-        .map-controls button {
-            padding: 8px 16px; border: 1px solid var(--gray-light);
-            border-radius: var(--radius-full);
-            background: var(--white); color: var(--dark);
-            font-size: 0.78rem; cursor: pointer; white-space: nowrap;
-            transition: var(--transition-fast); font-family: inherit; font-weight: 500;
-            display: inline-flex; align-items: center; gap: 4px;
-        }
-        .map-controls button:active { transform: scale(0.95); }
-        .map-controls button.active {
-            background: var(--primary); color: white; border-color: var(--primary);
-        }
-        #map {
-            height: 450px; border-radius: var(--radius-lg);
-            margin: 12px 0; border: 1px solid var(--gray-light);
-            overflow: hidden; z-index: 1;
-        }
-        @media (max-width: 480px) { #map { height: 380px; } }
-        .map-info {
-            margin: 12px 0; padding: 12px 16px;
-            background: var(--white); border-radius: var(--radius-md);
+        .coming-soon-card {
+            background: var(--white); border-radius: var(--radius-lg);
+            padding: 40px 24px; text-align: center;
             border: 1px solid var(--gray-light); box-shadow: var(--shadow);
+            margin: 16px 0;
         }
-        .map-info .info-row {
-            display: flex; gap: 16px; flex-wrap: wrap;
-            font-size: 0.78rem; color: var(--gray);
+        .coming-soon-card .big-icon {
+            width: 100px; height: 100px; border-radius: 50%;
+            background: rgba(26,58,107,0.1);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px;
         }
-        .map-info .info-row span { display: inline-flex; align-items: center; gap: 4px; }
-        .custom-popup .leaflet-popup-content-wrapper {
-            border-radius: var(--radius-md); padding: 0; overflow: hidden;
+        .coming-soon-card .big-icon i { font-size: 3rem; color: var(--primary); }
+        .coming-soon-card h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+        .coming-soon-card p {
+            font-size: 0.9rem; color: var(--gray);
+            margin-bottom: 24px; line-height: 1.6; max-width: 300px;
+            margin-left: auto; margin-right: auto;
         }
-        .custom-popup .leaflet-popup-content {
-            margin: 0; padding: 12px; font-family: 'Inter', sans-serif;
+        .coming-soon-card .btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 12px 28px; border-radius: var(--radius-md);
+            background: var(--primary); color: white; text-decoration: none;
+            font-weight: 600; font-size: 0.9rem; transition: var(--transition-fast);
         }
-        .custom-popup .leaflet-popup-content h4 { margin: 0 0 4px; font-size: 0.9rem; font-weight: 700; }
-        .custom-popup .leaflet-popup-content p { margin: 0 0 4px; font-size: 0.78rem; color: #64748b; }
-        .custom-popup .leaflet-popup-content .popup-actions { display: flex; gap: 6px; margin-top: 8px; }
-        .custom-popup .leaflet-popup-content .popup-actions button {
-            flex: 1; padding: 6px 10px; border-radius: 6px; border: none;
-            font-size: 0.72rem; cursor: pointer;
-            font-family: 'Inter', sans-serif; font-weight: 500;
+        .coming-soon-card .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white; border-radius: var(--radius-lg);
+            padding: 28px 22px; text-align: center; margin: 20px 0;
         }
-        .custom-popup .popup-btn-detail { background: #f1f5f9; color: #0f172a; }
-        .custom-popup .popup-btn-wa { background: #25D366; color: white; }
+        .cta-section h2 { font-size: 1.2rem; margin-bottom: 6px; font-weight: 800; }
+        .cta-section p { font-size: 0.85rem; opacity: 0.92; margin-bottom: 16px; }
+        .cta-section .btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .cta-section .btn {
+            padding: 10px 18px; border-radius: var(--radius-md);
+            font-weight: 600; font-size: 0.8rem; text-decoration: none;
+            transition: var(--transition-fast); display: inline-flex;
+            align-items: center; gap: 6px; border: none; cursor: pointer; font-family: inherit;
+        }
+        .cta-section .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .cta-section .btn-outline:hover { background: white; color: var(--primary); }
+        .cta-section .btn-whatsapp { background: var(--whatsapp); color: white; border: 2px solid var(--whatsapp); }
+        .cta-section .btn-whatsapp:hover { background: #1da851; border-color: #1da851; }
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
             background: var(--white); backdrop-filter: blur(20px);
@@ -141,7 +130,6 @@
             height: calc(var(--nav-height) + var(--safe-bottom));
             padding-bottom: var(--safe-bottom);
             box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.06);
-            transition: var(--transition);
         }
         @media (min-width: 600px) {
             .bottom-nav {
@@ -154,34 +142,16 @@
             background: none; border: none; color: var(--gray);
             font-size: 0.6rem; font-weight: 500; cursor: pointer;
             padding: 4px 10px; transition: var(--transition-fast);
-            position: relative; font-family: inherit; text-decoration: none; min-width: 56px;
+            font-family: inherit; text-decoration: none; min-width: 56px;
         }
         .nav-item .nav-icon { font-size: 1.25rem; transition: var(--transition-fast); }
         .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
         .nav-item.active { color: var(--primary); }
         .nav-item.active .nav-icon { transform: translateY(-3px); }
         .nav-item:active { transform: scale(0.92); }
-        .toast {
-            position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
-            z-index: 400; padding: 12px 20px; border-radius: var(--radius-md);
-            font-weight: 500; font-size: 0.85rem; box-shadow: var(--shadow-xl);
-            animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            max-width: 90%; text-align: center;
-            display: flex; align-items: center; gap: 8px; color: white;
-        }
-        .toast-error { background: #ef4444; }
-        .toast-info { background: var(--primary); }
-        @keyframes toastIn {
-            from { opacity: 0; transform: translateX(-50%) translateY(-30px); }
-            to { opacity: 1; transform: translateX(-50%) translateY(0); }
-        }
-        @keyframes toastOut {
-            from { opacity: 1; transform: translateX(-50%) translateY(0); }
-            to { opacity: 0; transform: translateX(-50%) translateY(-30px); }
-        }
         @media (max-width: 380px) {
             .page-hero h1 { font-size: 1.3rem; }
-            #map { height: 320px; }
+            .coming-soon-card h2 { font-size: 1.1rem; }
         }
     </style>
 </head>
@@ -202,25 +172,23 @@
 <main class="container">
     <div class="page-hero">
         <span class="page-eyebrow">Ramani</span>
-        <h1>Vituo Karibu Nawe</h1>
-        <p>Tazama vituo vya huduma kwenye ramani.</p>
+        <h1>Ramani Inakuja</h1>
+        <p>Itapatikana pindi vituo vya kwanza vitakapoanza kujisajili.</p>
     </div>
 
-    <div class="map-controls" id="mapControls">
-        <button class="active" data-view="all"><i class="fas fa-th"></i> Zote</button>
-        <button data-view="sinza">Sinza</button>
-        <button data-view="mbezi">Mbezi</button>
-        <button data-view="kimara">Kimara</button>
-        <button data-view="mwenge">Mwenge</button>
-        <button data-view="nearme"><i class="fas fa-location-dot"></i> Karibu</button>
+    <div class="coming-soon-card">
+        <div class="big-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h2>Ramani Inakuja!</h2>
+        <p>Ramani ya vituo itapatikana pindi vituo vya kwanza vitakapoanza kujisajili. Tutakujulisha mara moja!</p>
+        <a href="register.html" class="btn"><i class="fas fa-plus-circle"></i> Jisajili Kituo Chako</a>
     </div>
 
-    <div id="map"></div>
-
-    <div class="map-info">
-        <div class="info-row">
-            <span>📍 <strong id="mapCenterCount">Vituo 0</strong> kwenye ramani</span>
-            <span>🟢 Bonyeza alama kuona maelezo</span>
+    <div class="cta-section">
+        <h2>Una kituo?</h2>
+        <p>Sajili kituo chako ili kiwe kwenye ramani yetu ya kwanza.</p>
+        <div class="btns">
+            <a href="register.html" class="btn btn-outline"><i class="fas fa-building"></i> Sajili Kituo</a>
+            <a href="https://wa.me/255610222824?text=Habari%20HopeLots%2C%20ningependa%20kujua%20kuhusu%20ramani." target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
         </div>
     </div>
 </main>
@@ -248,142 +216,18 @@
     </a>
 </nav>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-    const WHATSAPP_NUMBER = "255610222824";
-    const CENTERS = [
-        { id: 1, name: "Hope Children's Home", type: "Kituo cha Watoto Yatima", location: "Sinza, Dar es Salaam", coords: [-6.7924, 39.2083], needs: "Chakula, vifaa vya shule", verified: true, icon: "fa-home" },
-        { id: 2, name: "Mama Care Elderly Home", type: "Nyumba ya Wazee", location: "Mbezi Beach, Dar es Salaam", coords: [-6.7236, 39.2151], needs: "Msaada wa matibabu, chakula", verified: true, icon: "fa-user-friends" },
-        { id: 3, name: "Tumaini Disability Center", type: "Msaada wa Ulemavu", location: "Kimara, Dar es Salaam", coords: [-6.7735, 39.2126], needs: "Vifaa vya therapy, viti vya magurudumu", verified: true, icon: "fa-wheelchair" }
-    ];
-
-    let mapInstance = null;
-    let mapMarkers = [];
-    let isMapInitialized = false;
-
-    function initMap() {
-        const mapEl = document.getElementById('map');
-        if (!mapEl) return;
-        if (isMapInitialized && mapInstance) {
-            setTimeout(() => mapInstance.invalidateSize(), 100);
-            return;
-        }
-        try {
-            mapInstance = L.map('map', {
-                center: [-6.7924, 39.2083], zoom: 12,
-                zoomControl: true, scrollWheelZoom: true
-            });
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '© OpenStreetMap', maxZoom: 19
-            }).addTo(mapInstance);
-            isMapInitialized = true;
-            updateMarkers('all');
-            setTimeout(() => mapInstance.invalidateSize(), 300);
-        } catch (error) {
-            console.error('Map error:', error);
-            showToast('⚠️ Tatizo la ramani', 'error');
-        }
-    }
-
-    function updateMarkers(filter) {
-        if (!mapInstance) return;
-        mapMarkers.forEach(m => mapInstance.removeLayer(m));
-        mapMarkers = [];
-        let data = [...CENTERS];
-        if (filter !== 'all' && filter !== 'nearme') {
-            const locationMap = { sinza: 'Sinza', mbezi: 'Mbezi', kimara: 'Kimara', mwenge: 'Mwenge' };
-            const loc = locationMap[filter];
-            if (loc) data = data.filter(c => c.location.includes(loc));
-        }
-        data.forEach(c => {
-            if (c.coords && c.coords.length === 2) {
-                const marker = L.marker(c.coords, { title: c.name, riseOnHover: true }).addTo(mapInstance);
-                marker.bindPopup(`
-                    <div class="custom-popup-content">
-                        <h4>${c.name}</h4>
-                        <p>📍 ${c.location}</p>
-                        <p>🏷️ ${c.type}</p>
-                        <p style="color:#e6af2e;font-weight:600;">${c.needs}</p>
-                        <div class="popup-actions">
-                            <button class="popup-btn-detail" onclick="window.location.href='centers.html'">
-                                <i class="fas fa-eye"></i> Maelezo
-                            </button>
-                            <button class="popup-btn-wa" onclick="sendWhatsApp(${c.id})">
-                                <i class="fab fa-whatsapp"></i> Ulizia
-                            </button>
-                        </div>
-                    </div>
-                `, { maxWidth: 260, className: 'custom-popup' });
-                mapMarkers.push(marker);
-            }
-        });
-        document.getElementById('mapCenterCount').textContent = `Vituo ${data.length}`;
-        if (mapMarkers.length > 0) {
-            const group = L.featureGroup(mapMarkers);
-            mapInstance.fitBounds(group.getBounds().pad(0.2));
-        } else {
-            mapInstance.setView([-6.7924, 39.2083], 12);
-        }
-    }
-
-    function setMapView(view) {
-        document.querySelectorAll('#mapControls button').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.view === view);
-        });
-        if (view === 'nearme') {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(
-                    pos => {
-                        const { latitude, longitude } = pos.coords;
-                        if (mapInstance) {
-                            mapInstance.setView([latitude, longitude], 14);
-                            showToast('📍 Uko kwenye ramani', 'info');
-                        }
-                    },
-                    () => {
-                        showToast('⚠️ Haiwezi kupata eneo lako', 'error');
-                        updateMarkers('all');
-                    }
-                );
-            } else {
-                showToast('⚠️ Geolocation haitumiki', 'error');
-            }
-        } else {
-            updateMarkers(view);
-        }
-    }
-
-    function sendWhatsApp(id) {
-        const c = CENTERS.find(item => item.id === id);
-        if (!c) return;
-        const msg = `Habari HopeLots 👋,\n\nNimeona kituo hiki:\n\n🏢 ${c.name}\n📍 ${c.location}\n🏷️ ${c.type}\n\nNaomba maelezo zaidi.\n\nAsante!`;
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
     function toggleTheme() {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const newTheme = isDark ? 'light' : 'dark';
-        if (newTheme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.getElementById('themeIcon').className = 'fas fa-sun';
-        } else {
+        if (isDark) {
             document.documentElement.removeAttribute('data-theme');
             document.getElementById('themeIcon').className = 'fas fa-moon';
+            localStorage.setItem('hopelots-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeIcon').className = 'fas fa-sun';
+            localStorage.setItem('hopelots-theme', 'dark');
         }
-        localStorage.setItem('hopelots-theme', newTheme);
-    }
-
-    function showToast(message, type = 'info') {
-        const existing = document.querySelector('.toast');
-        if (existing) existing.remove();
-        const toast = document.createElement('div');
-        toast.className = `toast toast-${type}`;
-        toast.textContent = message;
-        document.body.appendChild(toast);
-        setTimeout(() => {
-            toast.style.animation = 'toastOut 0.3s ease';
-            setTimeout(() => toast.remove(), 300);
-        }, 2500);
     }
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -392,12 +236,6 @@
             document.documentElement.setAttribute('data-theme', 'dark');
             document.getElementById('themeIcon').className = 'fas fa-sun';
         }
-        document.querySelectorAll('#mapControls button').forEach(btn => {
-            btn.addEventListener('click', function() {
-                setMapView(this.dataset.view);
-            });
-        });
-        setTimeout(initMap, 400);
     });
 </script>
 </body>
